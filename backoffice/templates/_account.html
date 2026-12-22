@@ -1,0 +1,8 @@
+{% from '_workspace_macros.html' import icon with context %}
+{% set acc = account or {} %}
+<div class="cx-account">
+  <span class="cx-avatar {{ 'cx-avatar--expert' if acc.get('role') == 'expert' else '' }}" aria-hidden="true">{{ (acc.get('name') or '?')[:1]|upper }}</span>
+  <span class="cx-account-text"><strong>{{ acc.get('name') or t('Tu cuenta','Your account') }}</strong><small>{{ {'owner': t('Tu cuenta','Your account'), 'expert': t('Experta','Expert'), 'admin': 'Admin'}.get(acc.get('role'), '') }}</small></span>
+  <a class="cx-icon-link" href="/lang/{{ 'en' if lang == 'es' else 'es' }}?back={{ request.url.path|urlencode }}" title="{{ 'English' if lang == 'es' else 'Español' }}" lang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'EN' if lang == 'es' else 'ES' }}</a>
+  <form action="/logout" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="cx-icon-link" type="submit" title="{{ t('Cerrar sesión','Sign out') }}" aria-label="{{ t('Cerrar sesión','Sign out') }}">{{ icon('logout') }}</button></form>
+</div>

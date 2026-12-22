@@ -1,0 +1,6 @@
+/* Back-office accent approved by Nicolás on 2026-11-25, replacing the
+   original monochrome-only rule for this app. The design system is immutable.
+   Reference screenshot: Display P3 converted to sRGB before sampling. */
+:root {
+  --gc-accent: #0052FE;
+}

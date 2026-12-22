@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_workspace_macros.html' import icon with context %}
+{% block scripts %}{% endblock %}
+{% block navigation %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="cx-app cx-app--{{ 'expert' if role == 'caro' else 'owner' }}">
+  <aside class="cx-sidebar" aria-label="{{ t('Navegación principal', 'Main navigation') }}">
+    <a class="cx-brand" href="{{ '/expert' if role == 'caro' else '/app' }}"><img class="gc-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="GoChato">{% if role == 'caro' %}<span class="cx-lane">{{ t('Experta', 'Expert') }}</span>{% endif %}</a>
+    <nav class="cx-nav">
+      {% if role == 'caro' %}
+      <a class="cx-nav-item" href="/expert" {% if active == 'overview' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ t('Resumen', 'Overview') }}</span></a>
+      <a class="cx-nav-item" href="/expert/reviews" {% if active == 'reviews' %}aria-current="page"{% endif %}>{{ icon('inbox') }}<span>{{ t('Revisiones', 'Reviews') }}</span>{% set p = pending if pending is defined else (overview.counts.action if overview is defined else 0) %}{% if p %}<span class="cx-count">{{ p }}</span>{% endif %}</a>
+      {% else %}
+      <a class="cx-nav-item" href="/app" {% if active == 'home' %}aria-current="page"{% endif %}>{{ icon('home') }}<span>{{ t('Inicio', 'Home') }}</span></a>
+      <a class="cx-nav-item" href="/app/twins" {% if active == 'twins' %}aria-current="page"{% endif %}>{{ icon('spark') }}<span>{{ t('Gemelos digitales', 'Digital twins') }}</span></a>
+      {% endif %}
+    </nav>
+    {% block sidebar_extra %}{% endblock %}
+    <div class="cx-sidebar-foot">{% include '_account.html' %}</div>
+  </aside>
+  <main class="cx-main" id="main" tabindex="-1">
+    <div class="cx-page">{% block page %}{% endblock %}</div>
+  </main>
+</div>
+{% endblock %}

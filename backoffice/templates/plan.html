@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_office_macros.html' import status, reference %}
+{% block page_title %}{{ t('Plan aprobado','Approved plan') }} · {{ store_info.title }} · GoChato{% endblock %}
+{% block scripts %}{% endblock %}
+{% block navigation %}<header class="gc-nav bo-nav"><img class="gc-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="GoChato"><span class="gc-eyebrow">{{ t('Tu plan de Meta','Your Meta plan') }}</span></header>{% endblock %}
+{% block content %}<article class="bo-shell bo-office-content bo-stack"><p class="gc-eyebrow">{{ store_info.title }}</p><h1 class="gc-h1">{{ delivery.page.meta.get('title', t('Tu plan aprobado','Your approved plan')) }}</h1>{{ status('approved',t) }}{{ reference(delivery.page,t) }}<div class="gc-card bo-prose">{{ markdown(delivery.page.body) }}</div></article>{% endblock %}
+{% block footer %}<footer class="bo-office-footer bo-caption">GoChato · {{ t('Vista de solo lectura del contenido aprobado.','Read-only view of approved content.') }}</footer>{% endblock %}

@@ -1,0 +1,295 @@
+/* GoChato Design System — Base + components
+   Depends on tokens.css. Import order:
+     @import "./fonts.css";
+     @import "./tokens.css";
+     @import "./components.css";
+
+   Every rule reads from a token. Do not hard-code values here.
+*/
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--gc-base);
+  color: var(--gc-ink);
+  font-family: var(--gc-font-sans);
+  font-size: var(--gc-text-base);
+  line-height: var(--gc-leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--gc-ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+::selection { background: var(--gc-ink); color: var(--gc-base); }
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+.gc-display {
+  font-size: var(--gc-text-display);
+  font-weight: var(--gc-weight-semibold);
+  line-height: var(--gc-leading-tight);
+  letter-spacing: var(--gc-tracking-display);
+  margin: 0;
+  text-wrap: balance;
+}
+.gc-h1 {
+  font-size: var(--gc-text-h1);
+  font-weight: var(--gc-weight-semibold);
+  letter-spacing: var(--gc-tracking-heading);
+  line-height: var(--gc-leading-snug);
+  margin: 0;
+}
+.gc-h2 {
+  font-size: var(--gc-text-h2);
+  font-weight: var(--gc-weight-semibold);
+  letter-spacing: var(--gc-tracking-tight);
+  margin: 0;
+}
+.gc-h3 {
+  font-size: var(--gc-text-h3);
+  font-weight: var(--gc-weight-semibold);
+  letter-spacing: var(--gc-tracking-tight);
+  margin: 0;
+}
+.gc-lede {
+  font-size: var(--gc-text-lg);
+  line-height: var(--gc-leading-body);
+  color: var(--gc-muted);
+  max-width: var(--gc-measure);
+  margin: 0;
+}
+.gc-body { font-size: var(--gc-text-sm); color: var(--gc-muted); line-height: var(--gc-leading-relaxed); }
+
+/* Small uppercase mono label that opens a section */
+.gc-eyebrow {
+  font-family: var(--gc-font-mono);
+  font-size: var(--gc-text-3xs);
+  letter-spacing: var(--gc-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gc-muted-400);
+}
+
+/* Marks a phrase as adjudicated — the hero underline */
+.gc-underline { border-bottom: 4px solid var(--gc-ink); padding-bottom: 1px; }
+
+/* ============================================================
+   EVIDENCE — mono is reserved for traceable references
+   ============================================================ */
+.gc-evidence {
+  font-family: var(--gc-font-mono);
+  font-size: var(--gc-text-3xs);
+  color: var(--gc-muted);
+}
+.gc-evidence--strong { color: var(--gc-ink); }
+
+/* Citation chip: a normative reference you can click */
+.gc-cite {
+  display: inline-block;
+  font-family: var(--gc-font-mono);
+  font-size: 0.78125rem;
+  color: var(--gc-ink-700);
+  background: var(--gc-surface);
+  border: 1px solid var(--gc-line);
+  border-radius: var(--gc-radius-sm);
+  padding: var(--gc-space-1) 0.6875rem;
+}
+/* Expediente ID — inverted, it is the anchor of the audit record */
+.gc-cite--id {
+  background: var(--gc-ink);
+  border-color: var(--gc-ink);
+  color: var(--gc-base);
+}
+
+/* Evidence block on inverse surface */
+.gc-evidence-block {
+  background: var(--gc-inverse-bg);
+  border-radius: var(--gc-radius-3xl);
+  padding: var(--gc-space-8);
+  font-family: var(--gc-font-mono);
+  color: var(--gc-inverse-code);
+  line-height: var(--gc-leading-mono);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.gc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gc-space-2);
+  font-family: var(--gc-font-sans);
+  font-size: var(--gc-text-xs);
+  font-weight: var(--gc-weight-semibold);
+  line-height: 1;
+  padding: 0.6875rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--gc-radius-lg);
+  cursor: pointer;
+  transition: background var(--gc-duration-fast) var(--gc-ease),
+              color var(--gc-duration-fast) var(--gc-ease),
+              border-color var(--gc-duration-fast) var(--gc-ease),
+              transform var(--gc-duration-fast) var(--gc-ease);
+}
+.gc-btn:active { transform: translateY(1px); }
+.gc-btn:focus-visible { outline: 2px solid var(--gc-ink); outline-offset: 2px; }
+.gc-btn[disabled] { opacity: 0.4; pointer-events: none; }
+
+.gc-btn--primary { background: var(--gc-ink); color: var(--gc-base); }
+.gc-btn--primary:hover { background: var(--gc-ink-700); }
+
+.gc-btn--secondary { background: var(--gc-surface); color: var(--gc-ink); }
+.gc-btn--secondary:hover { background: var(--gc-line-subtle); }
+
+.gc-btn--outline { background: transparent; color: var(--gc-ink); border-color: var(--gc-line-strong); font-weight: var(--gc-weight-medium); }
+.gc-btn--outline:hover { border-color: var(--gc-ink); }
+
+.gc-btn--lg { font-size: 0.90625rem; padding: 0.8125rem 1.5rem; border-radius: var(--gc-radius-xl); }
+.gc-btn--sm { font-size: var(--gc-text-2xs); padding: 0.5625rem 0.9375rem; border-radius: 0.5rem; }
+
+/* ============================================================
+   VERDICT — encoded by FORM, never by hue.
+     solid   = no conforme   (filled black, maximum gravity)
+     gray    = zona gris     (needs human judgement)
+     outline = conforme      (empty, nothing to remediate)
+   ============================================================ */
+.gc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gc-space-2);
+  font-size: var(--gc-text-2xs);
+  font-weight: var(--gc-weight-semibold);
+  border-radius: var(--gc-radius-pill);
+  padding: 0.4375rem 0.8125rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.gc-verdict__mark { width: 11px; height: 11px; border-radius: var(--gc-radius-xs); flex-shrink: 0; }
+
+.gc-verdict--fail { background: var(--gc-ink); color: var(--gc-base); }
+.gc-verdict--fail  .gc-verdict__mark { background: var(--gc-base); }
+
+.gc-verdict--gray { background: var(--gc-line-subtle); color: var(--gc-ink-700); }
+.gc-verdict--gray  .gc-verdict__mark { background: var(--gc-neutral-400); }
+
+.gc-verdict--pass { background: var(--gc-base); color: var(--gc-ink); border: 1.5px solid var(--gc-ink); padding: 0.375rem 0.75rem; }
+.gc-verdict--pass  .gc-verdict__mark { width: 10px; height: 10px; background: transparent; border: 1.5px solid var(--gc-ink); }
+
+/* ============================================================
+   SURFACES
+   ============================================================ */
+.gc-card {
+  background: var(--gc-base);
+  border: 1px solid var(--gc-line-subtle);
+  border-radius: var(--gc-radius-3xl);
+  padding: var(--gc-space-7);
+}
+.gc-card--lift { transition: transform var(--gc-duration-base) var(--gc-ease), box-shadow var(--gc-duration-base) var(--gc-ease), border-color var(--gc-duration-base) var(--gc-ease); }
+.gc-card--lift:hover { transform: translateY(-3px); box-shadow: var(--gc-shadow-hover); border-color: var(--gc-ink); }
+
+.gc-panel {
+  background: var(--gc-surface-subtle);
+  border: 1px solid var(--gc-line-subtle);
+  border-radius: var(--gc-radius-2xl);
+  overflow: hidden;
+}
+
+/* Finding card — a single adjudicated issue.
+   The left bar weight tracks the verdict form. */
+.gc-finding { border-left: 4px solid var(--gc-line-strong); padding: var(--gc-space-5) var(--gc-space-6); }
+.gc-finding--fail { border-left-color: var(--gc-ink); }
+.gc-finding--gray { border-left-color: var(--gc-muted); }
+.gc-finding--pass { border-left-color: var(--gc-line-strong); }
+.gc-finding__head { display: flex; align-items: center; justify-content: space-between; gap: var(--gc-space-3); margin-bottom: var(--gc-space-3); }
+.gc-finding__title { font-size: var(--gc-text-h4); font-weight: var(--gc-weight-semibold); letter-spacing: var(--gc-tracking-tight); margin: 0 0 var(--gc-space-2); }
+.gc-finding__desc { font-size: var(--gc-text-xs); color: var(--gc-muted); line-height: var(--gc-leading-relaxed); margin: 0 0 var(--gc-space-3); max-width: var(--gc-measure-tight); }
+
+/* ============================================================
+   STATUS PILL — live system state
+   ============================================================ */
+.gc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gc-space-2);
+  border: 1px solid var(--gc-line);
+  border-radius: var(--gc-radius-pill);
+  padding: 0.375rem 0.8125rem;
+  font-size: 0.78125rem;
+  font-weight: var(--gc-weight-medium);
+  color: var(--gc-ink-500);
+}
+.gc-status__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gc-ink); animation: gc-pulse 1.8s infinite; }
+
+/* ============================================================
+   SEGMENTED CONTROL
+   ============================================================ */
+.gc-segmented { display: inline-flex; gap: var(--gc-space-1); background: var(--gc-surface); border: 1px solid var(--gc-line); border-radius: var(--gc-radius-xl); padding: var(--gc-space-1); }
+.gc-segmented__item {
+  border: none; cursor: pointer; background: transparent;
+  font-family: var(--gc-font-sans); font-size: var(--gc-text-2xs); font-weight: var(--gc-weight-semibold);
+  color: var(--gc-muted); padding: var(--gc-space-2) 0.9375rem; border-radius: 0.5rem;
+  transition: background var(--gc-duration-fast) var(--gc-ease), color var(--gc-duration-fast) var(--gc-ease);
+}
+.gc-segmented__item[aria-selected="true"] { background: var(--gc-ink); color: var(--gc-base); }
+
+/* ============================================================
+   METRIC
+   ============================================================ */
+.gc-metric__value { font-size: var(--gc-text-metric); font-weight: var(--gc-weight-semibold); letter-spacing: var(--gc-tracking-heading); line-height: 1; }
+.gc-metric__unit  { font-size: 0.5em; font-weight: var(--gc-weight-medium); color: var(--gc-muted); }
+.gc-metric__label { font-size: var(--gc-text-xs); color: var(--gc-muted); margin-top: var(--gc-space-1); }
+
+/* ============================================================
+   AUDIT TRAIL — the expediente timeline
+   ============================================================ */
+.gc-trail { display: flex; flex-direction: column; }
+.gc-trail__item { display: flex; gap: var(--gc-space-4); }
+.gc-trail__rail { display: flex; flex-direction: column; align-items: center; }
+.gc-trail__node { width: 9px; height: 9px; border-radius: var(--gc-radius-xs); background: var(--gc-ink); margin-top: 5px; flex-shrink: 0; }
+.gc-trail__node--gray { background: var(--gc-neutral-400); }
+.gc-trail__node--pass { background: transparent; border: 1.5px solid var(--gc-ink); }
+.gc-trail__line { width: 1px; flex: 1; background: var(--gc-line-subtle); margin-top: var(--gc-space-2); }
+.gc-trail__body { padding-bottom: var(--gc-space-6); }
+.gc-trail__title { font-size: var(--gc-text-xs); font-weight: var(--gc-weight-semibold); }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.gc-section { padding: var(--gc-section-y) var(--gc-gutter); }
+.gc-section + .gc-section { border-top: 1px solid var(--gc-line-subtle); }
+.gc-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--gc-space-4) var(--gc-gutter);
+  position: sticky; top: 0; z-index: var(--gc-z-nav);
+  background: color-mix(in srgb, var(--gc-base) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gc-line-subtle);
+}
+.gc-inverse { background: var(--gc-inverse-bg); color: var(--gc-inverse-fg); }
+.gc-inverse .gc-eyebrow { color: #7A7A82; }
+.gc-inverse a { color: var(--gc-inverse-fg); }
+
+/* Logo lockup: never re-type the wordmark — always the SVG */
+.gc-logo { height: 26px; display: block; width: auto; }
+.gc-logo--inverse { filter: brightness(0) invert(1); }
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+@keyframes gc-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gc-pulse   { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.75); } }
+@keyframes gc-scan    { 0% { transform: translateY(-10%); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(760%); opacity: 0; } }
+
+.gc-animate-in { animation: gc-fade-up var(--gc-duration-slow) var(--gc-ease) both; }
+
+/* The scan line signals active adjudication */
+.gc-scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gc-ink), transparent); animation: gc-scan 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

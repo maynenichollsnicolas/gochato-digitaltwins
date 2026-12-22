@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block page_title %}{{ t('Crea tu cuenta', 'Create your account') }} · GoChato{% endblock %}
+{% block scripts %}{% endblock %}
+{% block navigation %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="lg-page">
+  <section class="lg-aside" aria-hidden="true">
+    <img class="gc-logo lg-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="">
+    <div class="lg-aside-copy">
+      <p class="lg-kicker">{{ t('Tu espacio en GoChato', 'Your GoChato workspace') }}</p>
+      <h2>{{ t('Partamos por conocernos.', 'Let’s get acquainted.') }}</h2>
+      <ul class="lg-points">
+        <li><span>1</span>{{ t('Creas tu cuenta y registras tu tienda.', 'Create your account and register your store.') }}</li>
+        <li><span>2</span>{{ t('Eliges con qué experto trabajar.', 'Choose which expert to work with.') }}</li>
+        <li><span>3</span>{{ t('Conversas a tu ritmo; tu avance queda guardado.', 'Chat at your pace; your progress is saved.') }}</li>
+      </ul>
+    </div>
+    <figure class="lg-photo"><img src="{{ url_for('static',path='images/preparar-productos.png') }}" alt="" width="1536" height="1024"><figcaption>{{ t('Imagen ilustrativa generada con IA', 'Illustrative AI-generated image') }}</figcaption></figure>
+  </section>
+  <section class="lg-main">
+    <div class="lg-top"><a class="lg-back" href="/">{{ t('← Ya tengo cuenta', '← I have an account') }}</a><a class="lg-lang" href="/signup?lang={{ 'en' if lang == 'es' else 'es' }}" lang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a></div>
+    <div class="lg-card lg-card--wide">
+      <h1>{{ t('Crea tu cuenta', 'Create your account') }}</h1>
+      <p class="lg-sub">{{ t('Tus datos y lo básico de tu tienda. Lo demás lo conversamos.', 'Your details and your store’s basics. We’ll talk through the rest.') }}</p>
+      {% if error %}<p class="lg-error" role="alert">{{ error }}</p>{% endif %}
+      <form class="lg-form" action="/signup" method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="language" value="{{ lang }}">
+        <p class="lg-group">{{ t('Tu cuenta', 'Your account') }}</p>
+        <div class="lg-grid">
+          <label class="lg-field"><span>{{ t('Tu nombre', 'Your name') }}</span><input id="signup-name" name="name" autocomplete="name" required maxlength="100" value="{{ values.get('name','') }}"></label>
+          <label class="lg-field"><span>{{ t('Correo', 'Email') }}</span><input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254" value="{{ values.get('email','') }}"></label>
+          <label class="lg-field"><span>{{ t('Contraseña', 'Password') }}</span><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200"><small>{{ t('Mínimo 8 caracteres.', 'At least 8 characters.') }}</small></label>
+          <label class="lg-field"><span>{{ t('Repite la contraseña', 'Repeat password') }}</span><input name="password2" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+        </div>
+        <p class="lg-group">{{ t('Tu tienda', 'Your store') }}</p>
+        <div class="lg-grid">
+          <label class="lg-field"><span>{{ t('Nombre de tu tienda', 'Store name') }}</span><input id="signup-company" name="company" autocomplete="organization" required maxlength="100" value="{{ values.get('company','') }}"></label>
+          <label class="lg-field"><span>{{ t('Sitio web o Instagram', 'Website or Instagram') }}</span><input id="signup-site" name="site" required maxlength="300" placeholder="@tutienda" value="{{ values.get('site','') }}"></label>
+          <label class="lg-field lg-field--full"><span>{{ t('¿Qué vendes? En una línea.', 'What do you sell? One line is enough.') }}</span><input id="signup-offering" name="offering" required maxlength="240" value="{{ values.get('offering','') }}"></label>
+        </div>
+        <label class="lg-check"><input type="checkbox" name="simulated" value="yes" checked><span>{{ t('Es una tienda de prueba (demo).', 'This is a test store (demo).') }}</span></label>
+        <button class="lg-submit" type="submit">{{ t('Crear mi cuenta', 'Create my account') }}</button>
+        <p class="lg-note">{{ t('Sin pago. Puedes pausar y volver cuando quieras.', 'No payment. Pause and return whenever you like.') }}</p>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

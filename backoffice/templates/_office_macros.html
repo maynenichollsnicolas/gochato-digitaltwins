@@ -1,0 +1,9 @@
+{% macro status(value, t) -%}
+{% set words = {'passed': t('Pasó el control', 'Check passed'), 'approved': t('Aprobado por Caro', 'Approved by Caro'), 'confirmed': t('Confirmado por ti', 'Confirmed by you'), 'pending': t('Pendiente', 'Pending'), 'waiting': t('En espera', 'Waiting'), 'running': t('En curso', 'In progress'), 'new': t('Por iniciar', 'Not started'), 'checking': t('Revisando', 'Checking'), 'assembling': t('Preparando el plan', 'Preparing the plan'), 'reviewing': t('En revisión', 'In review'), 'delivered': t('Entregado', 'Delivered'), 'interrupted': t('Interrumpido', 'Interrupted'), 'escalated': t('Requiere revisión de Nicolás', 'Needs Nicolás’s review'), 'stopped': t('Pausado', 'Paused'), 'failed': t('Falló', 'Failed'), 'done': t('Cerrado', 'Closed'), 'queued': t('En cola', 'Queued'), 'sent': t('Enviado', 'Sent'), 'unknown': t('Sin información', 'Unknown'), 'run': t('Ejecución permitida', 'Runs permitted'), 'stop': t('Ejecución detenida', 'Runs stopped')} %}
+{% set shape = 'fail' if value in ['approved','delivered','failed','stop'] else ('gray' if value in ['confirmed','done','sent','running'] else 'pass') %}
+<span class="gc-verdict gc-verdict--{{ shape }}"><span class="gc-verdict__mark" aria-hidden="true"></span>{{ words.get(value, value) }}</span>
+{%- endmacro %}
+{% macro reference(page, t) -%}
+<div class="bo-row"><span class="gc-cite">{{ page.source }}</span>{% if page.meta.get('version') %}<span class="gc-cite">{{ t('Versión', 'Version') }} {{ page.meta.version }}</span>{% endif %}{% if page.meta.get('activity') %}<span class="gc-cite">{{ page.meta.activity }}</span>{% endif %}</div>
+{% if page.meta.get('updated') %}<p class="bo-caption">{{ t('Actualizado', 'Updated') }} · {{ page.meta.updated }}</p>{% endif %}
+{%- endmacro %}

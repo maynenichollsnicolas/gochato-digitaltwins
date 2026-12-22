@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+/backoffice/data/
+/backoffice/.assistant/
+/backoffice/.judges/
+/backoffice/.qa/
+/backoffice/.tools/
+/backoffice/.workspaces/

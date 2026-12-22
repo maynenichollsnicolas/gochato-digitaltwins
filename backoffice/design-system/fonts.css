@@ -1,0 +1,9 @@
+/* GoChato Design System — Fonts
+   Jost      : geometric sans of the wordmark. All UI + display.
+   Geist Mono: evidence only (articles, folios, expediente IDs).
+
+   Import BEFORE tokens.css so the families are available immediately.
+   For production, self-host instead: drop the .woff2 files in
+   ./assets/fonts/ and swap the @import for @font-face blocks.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
