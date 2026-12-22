@@ -2,11 +2,20 @@
 
 **From a store’s unit economics to an expert-approved Meta Ads plan.**
 
-GoChato is a product prototype by [Nicolás Mayne-Nicholls](https://github.com/maynenichollsnicolas). I built it to answer a product question: how much of a specialist’s work can AI do before the specialist needs to step in?
+Go Chato is a pilot that turns a specialist’s way of working into an AI assistant a small business can use. Its first workflow takes an online store from an intake conversation to a four-week Meta Ads plan that Caro, a performance-marketing expert, reviews and approves.
 
-[**Try the demo**](https://maynenichollsnicolas.github.io/gochato-digitaltwins/) · [Product case study](portfolio/case-study.md) · [Technical walkthrough](portfolio/architecture.md)
+[**Product website**](https://gochato.com/) · [**Official case study**](https://gochato.com/case-study) · [**Completed runs**](docs/completed-runs.html) · [Technical walkthrough](portfolio/architecture.md)
 
-## Two perspectives on one workflow
+## Two completed prototype runs
+
+The public case study explains the product workflow. The completed runs show how it played out with two fictional stores. Each walkthrough covers the intake, objectives, return on ad spend, campaign structure, expert changes, exact approval version, and delivered plan.
+
+| Run | What it shows |
+| --- | --- |
+| [Rama Taller](docs/completed-runs.html#rama) | Six decisions changed in expert review. The plan passed the final delivery check after a missing confirmation was recorded. |
+| [Lino Casa](docs/completed-runs.html#lino) | Four editorial changes clarified the explanation while preserving the campaign decisions. The final check passed on its first attempt. |
+
+## Try the quick workspace demo
 
 | Try it as | What to look for |
 | --- | --- |
@@ -21,7 +30,7 @@ Luma and Elena are fictional. The public demo uses scripted chat and browser-onl
 - **An expert review workflow with a decision trail.** The expert can inspect the rationale, ask the owner for clarification, and approve a particular version. The owner receives the approved plan.
 - **Deterministic economics and explicit quality checks.** A Python calculator handles the return-on-ad-spend math. Stage-specific checks and a separate model-based evaluator check the work before expert review.
 
-In the recorded prototype evaluation, **one of five simulated stores reached acceptance**. That plan took **60 minutes of expert review** and **six expert changes**. The estimate of the model cost for that run was **US$9.84**. The case study explains what these observations tell us about the workflow and what they leave open.
+In the timed v2 evaluation, the accepted Rama Taller plan took **60 minutes of expert review** and its estimated model cost was **US$9.84**. Lino Casa is a separate completed run with no measured expert review time. [Portfolio notes](portfolio/case-study.md) explain the evaluation scope and what I learned.
 
 ## Explore the build
 

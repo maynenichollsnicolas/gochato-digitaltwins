@@ -1,0 +1,22 @@
+section,variable,kind,value,low,high,source,feeds
+inputs,ticket,input,30000,,,sources/chat-2026-11-27-stage-3-roas-3.md; ticket confirmado por Martina,every cost given as a share; ROAS
+inputs,Producto (amount),input,12000,,,sources/chat-2026-11-27-stage-3-roas-3.md,costs of an order
+inputs,Embalaje (amount),input,700,,,sources/chat-2026-11-27-stage-3-roas-3.md,costs of an order
+inputs,Envío absorbido por tienda (amount),input,0,,,sources/chat-2026-11-27-stage-3-roas-3.md; compradora paga envío completo de $3.500,costs of an order
+inputs,Otras comisiones por venta (amount),input,0,,,"sources/chat-2026-11-25-intake-4-costs-2.md; sin otras comisiones, ratificado en sources/chat-2026-11-27-stage-3-roas-3.md",costs of an order
+inputs,Otros costos variables por pedido (amount),input,0,,,sources/chat-2026-11-27-stage-3-roas-3.md; confirma sin costos omitidos,costs of an order
+inputs,payment gateway (share + fixed),input,0.035 + 0,,,"sources/chat-2026-11-25-intake-4-costs-2.md; Mercado Pago 3,5% según cobros de Martina, sin componente fijo declarado, sin otros costos ratificado en sources/chat-2026-11-27-stage-3-roas-3.md",costs of an order
+inputs,margin wanted after ads (share of ticket),input,0.2,,,sources/chat-2026-11-27-stage-3-roas-3.md; 20% como destino económico,allowed cost per sale
+result,costs of an order without ads,calculated,,13750.0,13750.0,script,allowed cost per sale
+result,allowed cost per sale,calculated,,10250.0,10250.0,script,required ROAS
+result,required ROAS,calculated,,2.926829,2.926829,script,ROAS target
+scenario,ROAS 0.50 (a very bad month): left per sale after ads,calculated,-43750.0,,,script,what each ROAS means
+scenario,ROAS 0.50 (a very bad month): month's result with the budget,calculated,-218750.0,,,script,what each ROAS means
+scenario,ROAS 1.00 (break-even on ad spend; target for the period): left per sale after ads,calculated,-13750.0,,,script,what each ROAS means
+scenario,ROAS 1.00 (break-even on ad spend; target for the period): month's result with the budget,calculated,-137500.0,,,script,what each ROAS means
+scenario,ROAS 2.93 (required): left per sale after ads,calculated,5999.99906,,,script,what each ROAS means
+scenario,ROAS 2.93 (required): month's result with the budget,calculated,175609.7125,,,script,what each ROAS means
+scenario,ROAS 3.00 (ambitious for a starting store (Caro)): left per sale after ads,calculated,6250.0,,,script,what each ROAS means
+scenario,ROAS 3.00 (ambitious for a starting store (Caro)): month's result with the budget,calculated,187500.0,,,script,what each ROAS means
+scenario,ROAS 6.00 (6 or more: unrealistic for a starting store (Caro)): left per sale after ads,calculated,11250.0,,,script,what each ROAS means
+scenario,ROAS 6.00 (6 or more: unrealistic for a starting store (Caro)): month's result with the budget,calculated,675000.0,,,script,what each ROAS means

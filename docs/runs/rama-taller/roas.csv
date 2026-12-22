@@ -1,0 +1,22 @@
+section,variable,kind,value,low,high,source,feeds
+inputs,ticket,input,25000,,,sources/chat-2026-11-27-intake-1-business-3.md; Shopify octubre 2026 transcrito por dueña; sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,every cost given as a share; ROAS
+inputs,Producto (amount),input,10000,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,costs of an order
+inputs,Empaque (amount),input,500,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,costs of an order
+inputs,Envío absorbido por tienda; clienta paga íntegro (amount),input,0,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,costs of an order
+inputs,Comisiones plataforma o marketplace (amount),input,0,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,costs of an order
+inputs,Otros costos variables (amount),input,0,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,costs of an order
+inputs,payment gateway (share + fixed),input,0.04 + 0,,,"sources/chat-2026-11-27-intake-4-costs-2.md; total de registros propios sin fijo; proveedor desconocido, no default; sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña",costs of an order
+inputs,margin wanted after ads (share of ticket),input,0.15,,,sources/chat-2026-11-27-stage-3-roas-3.md; insumos de stage-3-roas-2 confirmados por dueña,allowed cost per sale
+result,costs of an order without ads,calculated,,11500.0,11500.0,script,allowed cost per sale
+result,allowed cost per sale,calculated,,9750.0,9750.0,script,required ROAS
+result,required ROAS,calculated,,2.564103,2.564103,script,ROAS target
+scenario,ROAS 0.50 (a very bad month): left per sale after ads,calculated,-36500.0,,,script,what each ROAS means
+scenario,ROAS 0.50 (a very bad month): month's result with the budget,calculated,-365000.0,,,script,what each ROAS means
+scenario,ROAS 1.00 (break-even on ad spend; target for the period): left per sale after ads,calculated,-11500.0,,,script,what each ROAS means
+scenario,ROAS 1.00 (break-even on ad spend; target for the period): month's result with the budget,calculated,-230000.0,,,script,what each ROAS means
+scenario,ROAS 2.56 (required): left per sale after ads,calculated,3750.001657,,,script,what each ROAS means
+scenario,ROAS 2.56 (required): month's result with the budget,calculated,192307.81,,,script,what each ROAS means
+scenario,ROAS 3.00 (ambitious for a starting store (Caro)): left per sale after ads,calculated,5166.666667,,,script,what each ROAS means
+scenario,ROAS 3.00 (ambitious for a starting store (Caro)): month's result with the budget,calculated,310000.0,,,script,what each ROAS means
+scenario,ROAS 6.00 (6 or more: unrealistic for a starting store (Caro)): left per sale after ads,calculated,9333.333333,,,script,what each ROAS means
+scenario,ROAS 6.00 (6 or more: unrealistic for a starting store (Caro)): month's result with the budget,calculated,1120000.0,,,script,what each ROAS means

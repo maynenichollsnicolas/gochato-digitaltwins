@@ -1,0 +1,2 @@
+# Keep the original line endings in the approved CSV exports.
+docs/runs/**/*.csv -text whitespace=cr-at-eol

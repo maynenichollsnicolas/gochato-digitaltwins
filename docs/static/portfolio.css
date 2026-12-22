@@ -29,6 +29,16 @@ h3 { font-size: 1.45rem; }
 .cards article a { align-self: flex-start; margin-top: auto; padding-top: 1rem; font-weight: 600; }
 .evidence p { max-width: 40rem; }
 footer { border-top: 1px solid var(--gc-line); padding-block: 1.4rem 2.5rem; color: var(--gc-muted); }
+.run-intro { padding-block: 3rem; }
+.run-intro .support { max-width: 44rem; }
+.run { max-width: 52rem; padding-block: 2rem 3rem; border-top: 1px solid var(--gc-line); }
+.run-status { color: var(--gc-muted); font-size: .95rem; margin-bottom: 1.5rem; }
+.run details { margin-block: .5rem; padding: .8rem 1rem; border: 1px solid var(--gc-line); border-radius: .5rem; }
+.run details[open] { background: var(--gc-surface-subtle); }
+.run summary { cursor: pointer; font-weight: 600; }
+.run summary:focus-visible { outline: 2px solid var(--gc-accent); outline-offset: 4px; }
+.run details p, .run details li { max-width: 43rem; color: var(--gc-ink-700); }
+.artifacts { margin-top: 1.3rem; font-weight: 500; }
 @media (max-width: 46rem) {
   .hero, .cards { grid-template-columns: 1fr; }
   .wrap { width: calc(100% - 2rem); }

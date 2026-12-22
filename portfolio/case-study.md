@@ -1,6 +1,8 @@
 # GoChato Digital Twins
 
-## Turning expert judgment into a product
+## Portfolio notes
+
+The [official Go Chato case study](https://gochato.com/case-study) is the primary product narrative. It covers the five-stage workflow, the eight-part owner deliverable, the expert and agent roles, and the operating controls. These notes explain my contribution and link to the concrete evidence behind the workflow.
 
 A small online store can get a list of campaign ideas from a chatbot in seconds. Deciding which campaigns make sense for that store takes more work. Someone has to know what the business can afford to pay for a sale, what the owner can realistically execute, and when the inputs are too weak to support a recommendation.
 
@@ -22,8 +24,8 @@ I narrowed the concept to one deliverable, an implementable Meta Ads plan for a 
 
 | Observation | What I took from it |
 | --- | --- |
-| One plan reached acceptance across five simulated stores in the recorded v2 evaluation. The stores entered at different points and several were partial runs. | The workflow could reach an explicit sign-off. The sample does not support a completion-rate estimate. |
-| The accepted plan took 60 minutes of expert review and six expert changes. | Expert judgment was still a material part of delivery. I would focus the next iteration on identifying which kinds of changes recur across plans. |
+| One plan reached acceptance across five simulated stores in the timed v2 evaluation. The stores entered at different points and several were partial runs. Lino Casa was a separate completed run excluded from that evaluation because expert time was unavailable. | The workflow reached explicit sign-off. The timed sample does not support a completion-rate estimate. |
+| The accepted Rama Taller plan took 60 minutes of expert review. The final review round changed six decisions. | Expert judgment was still a material part of delivery. I would focus the next iteration on identifying which kinds of changes recur across plans. |
 | Fourteen of 21 stage checks passed on the first try. | Stage checks made first-pass failures visible. Expert review was still necessary to judge the quality of campaign decisions. |
 | The accepted run’s recorded model cost was estimated at US$9.84. | Model cost was measurable within the prototype. A business case would also need verified review costs, delivery capacity, and evidence that stores would pay. |
 
@@ -31,6 +33,6 @@ Source: December 1, 2026 v2 prototype metrics. The stores in these runs were sim
 
 ### Try the work
 
-1. Open the [owner demo](https://maynenichollsnicolas.github.io/gochato-digitaltwins/owner-en.html) and compare Luma’s diagnosis, economics, and plan.
-2. Open the [expert demo](https://maynenichollsnicolas.github.io/gochato-digitaltwins/expert-en.html), try an adjustment, and compare the plan before and after.
-3. Read the [technical walkthrough](architecture.md) or run the [fictional worked example](../examples/luma-campaign-plan.md).
+1. Read the [official Go Chato case study](https://gochato.com/case-study) for the full product workflow.
+2. Explore the [Rama Taller and Lino Casa runs](../docs/completed-runs.html) for the completed work, the review decisions, and the original Spanish deliverables.
+3. Open the [quick workspace demo](https://maynenichollsnicolas.github.io/gochato-digitaltwins/owner-en.html) to try the controls or read the [technical walkthrough](architecture.md) to see the implementation.
