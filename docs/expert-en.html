@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="htmx-config" content='{"selfRequestsOnly":true,"allowEval":false,"includeIndicatorStyles":false}'>
+  <title>Elena’s workspace · GoChato</title>
+  <link rel="icon" type="image/svg+xml" href="design-system/assets/gochato-logo.svg">
+  <link rel="stylesheet" href="design-system/index.css">
+  <link rel="stylesheet" href="static/brand.css">
+  <link rel="stylesheet" href="static/app.css">
+  <link rel="stylesheet" href="static/console.css">
+  <script src="static/workspace.js" defer></script>
+</head>
+<body class="bo-app">
+  <a class="bo-skip gc-btn gc-btn--primary" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1">
+<div class="ws-app" data-live="false" data-demo="true" data-expert="true" data-initial="plan" data-plan-version="1" data-document-open="true" data-mobile-view="chat">
+  <span class="ws-token-measure" aria-hidden="true"></span>
+  <aside class="ws-sidebar" aria-label="Your workspace">
+
+    <a class="ws-brand" href="expert-en.html"><img class="gc-logo" src="design-system/assets/gochato-logo.svg" alt="GoChato"></a>
+    <div class="ws-store"><span class="ws-store-avatar">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg></span><span><strong>Luma</strong><small>Example store</small></span></div>
+
+    <div id="ws-progress"></div>
+
+    <nav class="ws-library" aria-label="Conversation and documents"><p class="ws-nav-label">Store documents</p>
+<button class="ws-nav-item" type="button" data-action="conversation">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg><strong>Conversation</strong></button>
+<div class="ws-nav-divider"></div>
+<p class="ws-nav-label">Documents <span>5</span></p>
+<button type="button" class="ws-nav-item" data-open-artifact="brief">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Luma, in context</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="diagnosis">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Your store at a glance</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="objectives">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>What we want to achieve</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="roas">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>The numbers behind your plan</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="plan">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Your Meta plan</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button></nav>
+    <div class="ws-sidebar-bottom">
+
+
+      <a class="ws-mode-link" href="owner-en.html">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg><span>Store workspace</span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <div class="ws-person"><span class="ws-avatar">C</span><span><strong>Elena</strong><small>Expert · review workspace</small></span><a class="ws-text-button" href="expert-es.html" lang="es">ES</a></div>
+
+    </div>
+  </aside>
+  <div class="ws-shell">
+    <header class="ws-topbar">
+      <button type="button" class="ws-icon-button ws-mobile-only" data-action="library" aria-label="Open navigation and documents">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="ws-project"><span class="ws-project-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><div><h1>Plan review</h1><p>Luma <span aria-hidden="true">/</span> Let’s work on this</p></div></div>
+      <a class="ws-text-button" href="owner-en.html">Store workspace
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+    </header>
+    <div class="ws-context-bar"><div class="ws-context-label">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><strong>Interactive demo</strong><span>Fictional store, conversation, and figures</span></div><button type="button" class="ws-text-button" data-action="reset">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg><span>Reset</span></button></div>
+    <div class="ws-mobile-tabs" role="group" aria-label="Workspace view"><button type="button" data-mobile-view="chat" aria-pressed="true">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg>Chat</button><button type="button" data-action="show-document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document</button></div>
+    <div class="ws-workarea">
+      <section class="ws-chat" aria-labelledby="ws-chat-heading">
+        <div class="ws-chat-heading"><span class="ws-assistant-avatar">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><div><h2 id="ws-chat-heading">Your review assistant</h2><p>Demo · Review each version</p></div><button class="ws-icon-button" type="button" data-action="show-document" aria-label="Open document alongside">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4V4Zm9 0v16"/></svg></button></div>
+        <div class="ws-thread" id="ws-thread" role="log" aria-label="Conversation" aria-relevant="additions" aria-live="polite">
+          <div class="ws-thread-marker">Luma and Elena are fictional. Demo actions reset on reload.</div>
+          <article class="ws-message ws-message--user" data-message-id="demo-1"><div class="ws-message-author">Elena</div><div class="ws-message-body bo-prose"><p>Let’s open Luma’s plan. What should I look at first?</p>
+</div></article><article class="ws-message ws-message--assistant" data-message-id="demo-2"><div class="ws-message-author">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>Review assistant <span class="ws-ai-label">IA</span></div><div class="ws-message-body bo-prose"><p>The plan is open alongside our conversation. I would start with the structure and what the owner needs to prepare.</p>
+<p>The brief brings together the context and decisions so you can revisit them as you review.</p>
+</div><div class="ws-message-artifacts"><button type="button" class="ws-artifact-card" data-open-artifact="brief">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Luma, in context</strong><small>Version 1 · Open document</small></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</button></div></article><article class="ws-message ws-message--assistant" data-message-id="demo-3"><div class="ws-message-author">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>Review assistant <span class="ws-ai-label">IA</span></div><div class="ws-message-body bo-prose"><p>Comment on a section or request an adjustment here. I will show the updated version and the changes before you approve it.</p>
+<p>To try it, choose <strong>“Try an adjustment”</strong>.</p>
+</div><div class="ws-message-artifacts"><button type="button" class="ws-artifact-card" data-open-artifact="plan">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Your Meta plan</strong><small>Version 1 · Open document</small></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+</button></div></article>
+
+
+        </div>
+        <div class="ws-composer-area">
+
+          <div class="ws-suggestions" aria-label="Try one of these tasks"><button type="button" class="ws-suggestion" data-suggestion="adjust">Try an adjustment
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="ws-suggestion" data-suggestion="changes">See what changed
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="ws-suggestion" data-suggestion="question">Prepare a question
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+          <div class="ws-selection" hidden><span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg><span data-selection-label></span></span><button type="button" class="ws-icon-button" data-action="clear-context" aria-label="Remove message context">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+          <form id="ws-composer" class="ws-composer" action="expert-en.html" method="get"><label class="ws-sr-only" for="ws-message">Message your assistant</label><textarea id="ws-message" rows="2" maxlength="2000" placeholder="Request an adjustment or comment on a plan section…" ></textarea><div class="ws-composer-bottom"><button type="button" class="ws-icon-button" data-action="library" aria-label="Add document context">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></button><span>Sample message</span><button type="submit" class="ws-send" aria-label="Send sample message" disabled>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></form>
+          <p class="ws-composer-note">Demo: prepared responses. Messages are not sent or saved.</p>
+        </div>
+      </section>
+      <section class="ws-document" aria-label="Open document">
+
+<article class="ws-artifact" id="artifact-brief" data-artifact="brief" aria-labelledby="title-brief" hidden>
+  <header class="ws-document-toolbar"><span class="ws-document-kind">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Expand document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Close document">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
+  <div class="ws-artifact-heading"><div class="ws-document-status" >
+
+<span class="gc-verdict gc-verdict--pass"><span class="gc-verdict__mark" aria-hidden="true"></span>Pending</span></div><h2 id="title-brief">Luma, in context</h2><p>The essentials before reviewing the plan.</p></div>
+  <div class="ws-document-tabs" role="tablist" aria-label="Document views"><button type="button" role="tab" id="tab-brief-content" aria-controls="pane-brief-content" aria-selected="true" data-tab="content">Content</button><button type="button" role="tab" id="tab-brief-changes" aria-controls="pane-brief-changes" aria-selected="false" tabindex="-1" data-tab="changes">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>What changed</button><button type="button" role="tab" id="tab-brief-sources" aria-controls="pane-brief-sources" aria-selected="false" tabindex="-1" data-tab="sources">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Sources</button></div>
+  <div class="ws-artifact-scroll">
+    <div id="pane-brief-content" role="tabpanel" aria-labelledby="tab-brief-content" data-tab-panel="content" tabindex="0">
+      <nav class="ws-outline" aria-label="In this document"><button class="ws-outline-item" type="button" data-jump="section-brief-0" >The store</button><button class="ws-outline-item" type="button" data-jump="section-brief-1" >Where to focus</button></nav>
+      <section class="ws-document-section" id="section-brief-0" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>The store</h3><button type="button" class="ws-comment-button" data-comment="The store" data-comment-artifact="brief" aria-label="Comment on: The store">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p>Luma sells homeware through its website and Instagram. The owner has confirmed the diagnosis, objectives, and information provided.</p>
+</div>
+
+      </section><section class="ws-document-section" id="section-brief-1" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>Where to focus</h3><button type="button" class="ws-comment-button" data-comment="Where to focus" data-comment-artifact="brief" aria-label="Comment on: Where to focus">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><ol>
+<li>Whether the structure fits what the store can execute.</li>
+<li>Whether every campaign has a clear purpose.</li>
+<li>Whether the owner understands what to prepare.</li>
+</ol>
+<p>This brief is an interface example, not a real store assessment.</p>
+</div>
+
+      </section>
+
+
+
+    </div>
+    <div id="pane-brief-changes" role="tabpanel" aria-labelledby="tab-brief-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Changes between versions</p><h3>What changed and why</h3><p class="ws-muted">No change summary is available for this document.</p></div></div>
+    <div id="pane-brief-sources" role="tabpanel" aria-labelledby="tab-brief-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Where it comes from</p><h3>Document context</h3><p class="ws-muted">These references are fictional too. They show how to return to the context behind the work.</p><span class="gc-cite ws-source">demo/owner-answers</span><span class="gc-cite">Version <span >1</span></span><span class="gc-cite ws-source" >demo-brief-1</span></div></div>
+  </div>
+
+
+</article>
+<article class="ws-artifact" id="artifact-diagnosis" data-artifact="diagnosis" aria-labelledby="title-diagnosis" hidden>
+  <header class="ws-document-toolbar"><span class="ws-document-kind">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Expand document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Close document">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
+  <div class="ws-artifact-heading"><div class="ws-document-status" >
+
+<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmed by you</span><small>Awaiting Elena’s review</small></div><h2 id="title-diagnosis">Your store at a glance</h2><p>The starting point we built with you.</p></div>
+  <div class="ws-document-tabs" role="tablist" aria-label="Document views"><button type="button" role="tab" id="tab-diagnosis-content" aria-controls="pane-diagnosis-content" aria-selected="true" data-tab="content">Content</button><button type="button" role="tab" id="tab-diagnosis-changes" aria-controls="pane-diagnosis-changes" aria-selected="false" tabindex="-1" data-tab="changes">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>What changed</button><button type="button" role="tab" id="tab-diagnosis-sources" aria-controls="pane-diagnosis-sources" aria-selected="false" tabindex="-1" data-tab="sources">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Sources</button></div>
+  <div class="ws-artifact-scroll">
+    <div id="pane-diagnosis-content" role="tabpanel" aria-labelledby="tab-diagnosis-content" data-tab-panel="content" tabindex="0">
+      <nav class="ws-outline" aria-label="In this document"><button class="ws-outline-item" type="button" data-jump="section-diagnosis-0" >Luma</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-1" >What makes Luma special</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-2" >What we want to understand</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-3" >Confirmed with you</button></nav>
+      <section class="ws-document-section" id="section-diagnosis-0" data-section-kind="photo" >
+        <div class="ws-section-heading"><h3>Luma</h3><button type="button" class="ws-comment-button" data-comment="Luma" data-comment-artifact="diagnosis" aria-label="Comment on: Luma">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <figure class="ws-store-photo"><img src="static/images/tienda-en-marcha.png" alt="Illustrative store studio" loading="lazy" width="1536" height="1024"><figcaption>Illustrative image generated with AI</figcaption></figure><p class="ws-document-lead">Thoughtfully chosen objects for the home.</p>
+
+
+      </section><section class="ws-document-section" id="section-diagnosis-1" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>What makes Luma special</h3><button type="button" class="ws-comment-button" data-comment="What makes Luma special" data-comment-artifact="diagnosis" aria-label="Comment on: What makes Luma special">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p>A homeware store selling through its website and Instagram. Its products are bought as gifts and to refresh everyday spaces.</p>
+</div>
+
+      </section><section class="ws-document-section" id="section-diagnosis-2" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>What we want to understand</h3><button type="button" class="ws-comment-button" data-comment="What we want to understand" data-comment-artifact="diagnosis" aria-label="Comment on: What we want to understand">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p>Which products attract new buyers and which bring them back. The first step is to organize what we know before opening more campaigns.</p>
+</div>
+
+      </section><section class="ws-document-section" id="section-diagnosis-3" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>Confirmed with you</h3><button type="button" class="ws-comment-button" data-comment="Confirmed with you" data-comment-artifact="diagnosis" aria-label="Comment on: Confirmed with you">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><ul>
+<li>You sell through your website and Instagram.</li>
+<li>You prepare orders at your studio.</li>
+<li>You have product photos and can record short videos.</li>
+</ul>
+</div>
+
+      </section>
+
+
+
+    </div>
+    <div id="pane-diagnosis-changes" role="tabpanel" aria-labelledby="tab-diagnosis-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Changes between versions</p><h3>What changed and why</h3><p class="ws-muted">No change summary is available for this document.</p></div></div>
+    <div id="pane-diagnosis-sources" role="tabpanel" aria-labelledby="tab-diagnosis-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Where it comes from</p><h3>Document context</h3><p class="ws-muted">These references are fictional too. They show how to return to the context behind the work.</p><span class="gc-cite ws-source">demo/owner-answers · ejemplo ficticio</span><span class="gc-cite">Version <span >1</span></span><span class="gc-cite ws-source" >demo-diagnosis-1</span></div></div>
+  </div>
+
+
+</article>
+<article class="ws-artifact" id="artifact-objectives" data-artifact="objectives" aria-labelledby="title-objectives" hidden>
+  <header class="ws-document-toolbar"><span class="ws-document-kind">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Expand document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Close document">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
+  <div class="ws-artifact-heading"><div class="ws-document-status" >
+
+<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmed by you</span><small>Awaiting Elena’s review</small></div><h2 id="title-objectives">What we want to achieve</h2><p>One shared objective for the next four weeks.</p></div>
+  <div class="ws-document-tabs" role="tablist" aria-label="Document views"><button type="button" role="tab" id="tab-objectives-content" aria-controls="pane-objectives-content" aria-selected="true" data-tab="content">Content</button><button type="button" role="tab" id="tab-objectives-changes" aria-controls="pane-objectives-changes" aria-selected="false" tabindex="-1" data-tab="changes">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>What changed</button><button type="button" role="tab" id="tab-objectives-sources" aria-controls="pane-objectives-sources" aria-selected="false" tabindex="-1" data-tab="sources">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Sources</button></div>
+  <div class="ws-artifact-scroll">
+    <div id="pane-objectives-content" role="tabpanel" aria-labelledby="tab-objectives-content" data-tab-panel="content" tabindex="0">
+      <nav class="ws-outline" aria-label="In this document"><button class="ws-outline-item" type="button" data-jump="section-objectives-0" >The objective</button><button class="ws-outline-item" type="button" data-jump="section-objectives-1" >How we will review it</button></nav>
+      <section class="ws-document-section" id="section-objectives-0" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>The objective</h3><button type="button" class="ws-comment-button" data-comment="The objective" data-comment-artifact="objectives" aria-label="Comment on: The objective">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p><strong>Understand which products and messages help Luma reach new buyers.</strong></p>
+<p>This example shows how an objective becomes a document that remains available as you talk.</p>
+</div>
+
+      </section><section class="ws-document-section" id="section-objectives-1" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>How we will review it</h3><button type="button" class="ws-comment-button" data-comment="How we will review it" data-comment-artifact="objectives" aria-label="Comment on: How we will review it">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><ul>
+<li>Purchases recorded by the store.</li>
+<li>Campaign spending.</li>
+<li>Ads and products that attract interest.</li>
+</ul>
+<p>For a real store, each line has a baseline and a source.</p>
+</div>
+
+      </section>
+
+
+
+    </div>
+    <div id="pane-objectives-changes" role="tabpanel" aria-labelledby="tab-objectives-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Changes between versions</p><h3>What changed and why</h3><p class="ws-muted">No change summary is available for this document.</p></div></div>
+    <div id="pane-objectives-sources" role="tabpanel" aria-labelledby="tab-objectives-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Where it comes from</p><h3>Document context</h3><p class="ws-muted">These references are fictional too. They show how to return to the context behind the work.</p><span class="gc-cite ws-source">demo/objective · fictional example</span><span class="gc-cite">Version <span >1</span></span><span class="gc-cite ws-source" >demo-objectives-1</span></div></div>
+  </div>
+
+
+</article>
+<article class="ws-artifact" id="artifact-roas" data-artifact="roas" aria-labelledby="title-roas" hidden>
+  <header class="ws-document-toolbar"><span class="ws-document-kind">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Expand document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Close document">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
+  <div class="ws-artifact-heading"><div class="ws-document-status" >
+
+<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmed by you</span><small>Awaiting Elena’s review</small></div><h2 id="title-roas">The numbers behind your plan</h2><p>The relationship between spending and sales.</p></div>
+  <div class="ws-document-tabs" role="tablist" aria-label="Document views"><button type="button" role="tab" id="tab-roas-content" aria-controls="pane-roas-content" aria-selected="true" data-tab="content">Content</button><button type="button" role="tab" id="tab-roas-changes" aria-controls="pane-roas-changes" aria-selected="false" tabindex="-1" data-tab="changes">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>What changed</button><button type="button" role="tab" id="tab-roas-sources" aria-controls="pane-roas-sources" aria-selected="false" tabindex="-1" data-tab="sources">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Sources</button></div>
+  <div class="ws-artifact-scroll">
+    <div id="pane-roas-content" role="tabpanel" aria-labelledby="tab-roas-content" data-tab-panel="content" tabindex="0">
+      <nav class="ws-outline" aria-label="In this document"><button class="ws-outline-item" type="button" data-jump="section-roas-0" >What does ROAS mean?</button><button class="ws-outline-item" type="button" data-jump="section-roas-1" >A simple example</button><button class="ws-outline-item" type="button" data-jump="section-roas-2" >Always at hand</button></nav>
+      <section class="ws-document-section" id="section-roas-0" data-section-kind="roas" >
+        <div class="ws-section-heading"><h3>What does ROAS mean?</h3><button type="button" class="ws-comment-button" data-comment="What does ROAS mean?" data-comment-artifact="roas" aria-label="Comment on: What does ROAS mean?">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="ws-roas-visual"><span>ROAS</span><div>Sales attributed to ads ÷ ad spending</div></div>
+
+
+      </section><section class="ws-document-section" id="section-roas-1" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>A simple example</h3><button type="button" class="ws-comment-button" data-comment="A simple example" data-comment-artifact="roas" aria-label="Comment on: A simple example">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p>If ad spending is $10,000 and attributed sales are $30,000, ROAS is 3. This compares sales with ad spending; it does not mean $20,000 of profit, because other costs still apply.</p>
+<p><strong>This example does not set a target for your store.</strong> In the real process, we calculate it from your costs.</p>
+</div>
+
+      </section><section class="ws-document-section" id="section-roas-2" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>Always at hand</h3><button type="button" class="ws-comment-button" data-comment="Always at hand" data-comment-artifact="roas" aria-label="Comment on: Always at hand">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p>Open this explanation from the conversation and ask about it without losing your place in the plan.</p>
+</div>
+
+      </section>
+
+
+
+    </div>
+    <div id="pane-roas-changes" role="tabpanel" aria-labelledby="tab-roas-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Changes between versions</p><h3>What changed and why</h3><p class="ws-muted">No change summary is available for this document.</p></div></div>
+    <div id="pane-roas-sources" role="tabpanel" aria-labelledby="tab-roas-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Where it comes from</p><h3>Document context</h3><p class="ws-muted">These references are fictional too. They show how to return to the context behind the work.</p><span class="gc-cite ws-source">demo/roas-explanation · arithmetic example</span><span class="gc-cite">Version <span >1</span></span><span class="gc-cite ws-source" >demo-roas-1</span></div></div>
+  </div>
+
+
+</article>
+<article class="ws-artifact" id="artifact-plan" data-artifact="plan" aria-labelledby="title-plan" >
+  <header class="ws-document-toolbar"><span class="ws-document-kind">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Document <span class="ws-document-version gc-cite">v<span data-plan-version-label>1</span></span></span><div class="ws-document-actions"><button class="ws-text-button" type="button" data-action="versions">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg><span>Versions</span></button><button type="button" class="ws-icon-button" data-action="expand" aria-label="Expand document" aria-pressed="false">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Close document">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
+  <div class="ws-artifact-heading"><div class="ws-document-status" data-plan-status>
+
+<span class="gc-verdict gc-verdict--pass"><span class="gc-verdict__mark" aria-hidden="true"></span>Pending</span></div><h2 id="title-plan">Your Meta plan</h2><p>Luma · A clear path for the next four weeks.</p></div>
+  <div class="ws-document-tabs" role="tablist" aria-label="Document views"><button type="button" role="tab" id="tab-plan-content" aria-controls="pane-plan-content" aria-selected="true" data-tab="content">Content</button><button type="button" role="tab" id="tab-plan-changes" aria-controls="pane-plan-changes" aria-selected="false" tabindex="-1" data-tab="changes">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>What changed</button><button type="button" role="tab" id="tab-plan-sources" aria-controls="pane-plan-sources" aria-selected="false" tabindex="-1" data-tab="sources">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Sources</button></div>
+  <div class="ws-artifact-scroll">
+    <div id="pane-plan-content" role="tabpanel" aria-labelledby="tab-plan-content" data-tab-panel="content" tabindex="0">
+      <nav class="ws-outline" aria-label="In this document"><button class="ws-outline-item" type="button" data-jump="section-plan-0" >The plan at a glance</button><button class="ws-outline-item" type="button" data-jump="section-plan-1" >How your campaigns fit together</button><button class="ws-outline-item" type="button" data-jump="section-plan-2" >What to show in the ads</button><button class="ws-outline-item" type="button" data-jump="section-plan-3" data-revision="2">Your next steps</button></nav>
+      <section class="ws-document-section" id="section-plan-0" data-section-kind="overview" >
+        <div class="ws-section-heading"><h3>The plan at a glance</h3><button type="button" class="ws-comment-button" data-comment="The plan at a glance" data-comment-artifact="plan" aria-label="Comment on: The plan at a glance">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <p class="ws-document-lead">Introduce Luma, show its products in use, and follow up with people who already know it.</p><div class="ws-plan-facts"><div><span>Horizon</span><strong>4 weeks</strong></div><div><span>Illustrative budget</span><strong>$300.000</strong></div><div><span>Channel</span><strong>Meta Ads</strong></div></div><p class="ws-small ws-muted">Fictional figures for exploring the interface.</p>
+
+
+      </section><section class="ws-document-section" id="section-plan-1" data-section-kind="campaigns" >
+        <div class="ws-section-heading"><h3>How your campaigns fit together</h3><button type="button" class="ws-comment-button" data-comment="How your campaigns fit together" data-comment-artifact="plan" aria-label="Comment on: How your campaigns fit together">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <p class="ws-muted">An illustrative structure. Names and amounts are fictional.</p><div class="ws-campaign-tree"><div class="ws-campaign-root">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg> Luma <span>$300.000</span></div><div class="ws-campaign-branches"><div class="ws-campaign"><span class="ws-campaign-number">01</span><h4><span data-revision="1">Campaign 1</span><span data-revision="2">Discover Luma</span></h4><p data-revision="2">People who do not know you yet</p><strong>$180.000</strong><span class="ws-small ws-muted">Monthly example</span></div><div class="ws-campaign"><span class="ws-campaign-number">02</span><h4><span data-revision="1">Campaign 2</span><span data-revision="2">Take another look</span></h4><p data-revision="2">People who have shown interest</p><strong>$120.000</strong><span class="ws-small ws-muted">Monthly example</span></div></div></div>
+
+
+      </section><section class="ws-document-section" id="section-plan-2" data-section-kind="prose" >
+        <div class="ws-section-heading"><h3>What to show in the ads</h3><button type="button" class="ws-comment-button" data-comment="What to show in the ads" data-comment-artifact="plan" aria-label="Comment on: What to show in the ads">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <div class="bo-prose"><p><strong>One product in a real situation.</strong></p>
+<p>In this example, the document brings together the idea, materials, and steps to prepare a campaign. Comment on a particular section and keep discussing it alongside the document.</p>
+</div><p data-revision="1" class="ws-draft-note">Pending: organize the owner’s task list.</p>
+
+      </section><section class="ws-document-section" id="section-plan-3" data-section-kind="checklist" data-revision="2">
+        <div class="ws-section-heading"><h3>Your next steps</h3><button type="button" class="ws-comment-button" data-comment="Your next steps" data-comment-artifact="plan" aria-label="Comment on: Your next steps">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
+
+        <p class="ws-muted">Tick the steps to try the interaction. They reset when this demo reloads.</p><ul class="bo-checklist ws-checklist"><li><label class="bo-checklist__item"><input type="checkbox"><span>Check that the pixel records purchases</span></label></li><li><label class="bo-checklist__item"><input type="checkbox"><span>Gather product photos and videos</span></label></li><li><label class="bo-checklist__item"><input type="checkbox"><span>Prepare the first ad</span></label></li></ul><p class="ws-small" data-checklist-progress aria-live="polite">0 / 3 done</p>
+
+
+      </section>
+
+
+
+    </div>
+    <div id="pane-plan-changes" role="tabpanel" aria-labelledby="tab-plan-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Changes between versions</p><h3>What changed and why</h3><div data-revision="2"><p class="ws-small ws-muted">Version 1 → Version 2 · example</p><ol class="ws-changes"><li><span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><p>Version 2 brings the next steps into one checklist.</p></li><li><span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><p>Elena asked for a clearer distinction between the two campaigns.</p></li></ol><div class="ws-diff"><div><small>Before</small><p>Campaign 1 · Campaign 2</p></div><div><small>Now</small><p>Discover Luma · Take another look</p></div></div></div><div data-revision="1" class="ws-stack"><p>You are reviewing the first version of this example.</p><button class="gc-btn gc-btn--outline" type="button" data-suggestion="adjust">Try an adjustment
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div></div>
+    <div id="pane-plan-sources" role="tabpanel" aria-labelledby="tab-plan-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Where it comes from</p><h3>Document context</h3><p class="ws-muted">These references are fictional too. They show how to return to the context behind the work.</p><span class="gc-cite ws-source">demo/diagnosis-v1</span><span class="gc-cite ws-source">demo/objectives-v1</span><span class="gc-cite ws-source">demo/plan · fictional content</span><span class="gc-cite">Version <span data-plan-version-label>1</span></span><span class="gc-cite ws-source" data-plan-activity>demo-plan-1</span></div></div>
+  </div>
+  <footer class="ws-review-footer"><div><strong data-approval-footer>Your review has the final say</strong><small>Only the version you are viewing is approved.</small></div><button class="gc-btn gc-btn--primary gc-btn--sm" type="button" data-action="approve">Approve version <span data-plan-version-label>1</span></button></footer>
+
+</article>
+      </section>
+    </div>
+  </div>
+  <dialog class="ws-dialog ws-library-dialog" id="ws-library-dialog"><div class="ws-dialog-header"><h2>Conversation and documents</h2><button class="ws-icon-button" data-close-dialog type="button" aria-label="Close navigation">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><nav class="ws-library"><p class="ws-nav-label">Store documents</p>
+<button class="ws-nav-item" type="button" data-action="conversation">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg><strong>Conversation</strong></button>
+<div class="ws-nav-divider"></div>
+<p class="ws-nav-label">Documents <span>5</span></p>
+<button type="button" class="ws-nav-item" data-open-artifact="brief">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Luma, in context</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="diagnosis">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Your store at a glance</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="objectives">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>What we want to achieve</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="roas">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>The numbers behind your plan</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button><button type="button" class="ws-nav-item" data-open-artifact="plan">
+  <span class="ws-file-icon">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Your Meta plan</strong></span>
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button></nav><a class="ws-mode-link" href="owner-en.html">Store workspace
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="ws-text-button" href="expert-es.html">Español</a></dialog>
+  <dialog class="ws-dialog" id="ws-approval-dialog"><div class="ws-dialog-header"><h2>Review before approving</h2><button class="ws-icon-button" type="button" data-close-dialog aria-label="Close">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p>Your approval is tied to Luma’s plan, version <strong data-plan-version-label>1</strong>.</p><p class="ws-muted">This is a simulation. It does not publish the plan or notify the owner.</p><div class="ws-dialog-actions"><button class="gc-btn gc-btn--outline" type="button" data-close-dialog>Keep reviewing</button><button class="gc-btn gc-btn--primary" type="button" data-action="confirm-approval">Simulate approval</button></div></dialog>
+  <dialog class="ws-dialog" id="ws-versions-dialog"><div class="ws-dialog-header"><h2>Plan versions</h2><button type="button" class="ws-icon-button" data-close-dialog aria-label="Close">
+<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p class="ws-muted">Explore an adjustment’s before and after. Only the latest version can be approved.</p><div class="ws-stack"><button class="gc-btn gc-btn--outline" type="button" data-show-version="1" aria-pressed="true">Version 1 · original</button><button class="gc-btn gc-btn--outline" type="button" data-show-version="2" aria-pressed="false" disabled>Version 2 · after adjustment</button></div></dialog>
+  <div class="ws-toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="ws-noscript">Enable JavaScript to open documents alongside the conversation and try the demo. Examples and connected conversations are labeled on screen.</p></noscript>
+  <script type="application/json" id="ws-config">{"csrf": "", "demo": true, "expert": true, "lang": "en", "live": false, "responses": {"adjust": {"artifact": "plan", "question": "Keep one next-steps checklist and clarify who each campaign is for.", "reply": "The example adjustment is applied to version 2. I brought the next steps together and clarified the purpose of both campaigns. See the details in \u201cWhat changed\u201d.\n\nThis simulation did not run an agent or change a store.", "tab": "changes"}, "changes": {"artifact": "plan", "question": "Show me what changed in this version.", "reply": "The document\u2019s \u201cWhat changed\u201d tab is open. Each adjustment is tied to a version so you can review the result without losing the conversation.", "tab": "changes"}, "custom": {"reply": "Your message is in this sample conversation. To explore a prepared response, use the suggestions below.\n\nThis demo shows the interaction and is not yet connected to an agent."}, "question": {"artifact": "brief", "question": "Let\u2019s prepare a question for the owner.", "reply": "Here is an example question to show how this step would feel: \u201cHow many product videos can you prepare per week?\u201d.\n\nIn the real flow, the agent will show you the list and wait for your acceptance before sending it."}, "roas": {"artifact": "roas", "question": "Explain ROAS with an example.", "reply": "The numbers are open alongside this conversation. The example compares $10,000 of spending with $30,000 of attributed sales: ROAS 3. It is neither a target nor a measure of profit.\n\nIn the real process, we review it with your store\u2019s costs."}, "steps": {"artifact": "plan", "question": "Where do I start with my plan?", "reply": "The next-steps checklist is open. In this demo, tick the tasks to see how the document accompanies the conversation.\n\nFor a real store, these will be the steps in its approved plan.", "section": "checklist"}}, "review": false, "store": ""}</script>
+</div>
+
+</main>
+
+</body>
+</html>
