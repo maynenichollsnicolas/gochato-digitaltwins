@@ -1,0 +1,66 @@
+{% extends '_console.html' %}
+{% from '_cx_macros.html' import pill, stagebar with context %}
+{% block page_title %}{{ t('Resumen', 'Overview') }} · GoChato{% endblock %}
+{% block page %}
+{% set o = overview %}
+<header class="cx-header">
+  <div>
+    <p class="cx-eyebrow">{{ t('Resumen', 'Overview') }}</p>
+    <h1>{{ t('Hola', 'Hi') }}, {{ (account.name or 'Caro').split(' ')[0] }}</h1>
+    <p class="cx-lede">{% if o.counts.action %}{{ t('Tienes', 'You have') }} {{ o.counts.action }} {{ t('plan esperando tu revisión.' if o.counts.action == 1 else 'planes esperando tu revisión.', 'plan waiting for your review.' if o.counts.action == 1 else 'plans waiting for your review.') }}{% else %}{{ t('Estás al día. Te avisamos por correo cuando llegue un plan nuevo.', 'You’re all caught up. We’ll email you when a new plan arrives.') }}{% endif %}</p>
+  </div>
+  <a class="cx-btn cx-btn--primary" href="/expert/reviews{{ '?status=action' if o.counts.action }}">{{ icon('inbox') }}{{ t('Ir a revisiones', 'Go to reviews') }}</a>
+</header>
+
+<section class="cx-kpis" aria-label="{{ t('Indicadores', 'Key figures') }}">
+  <a class="cx-kpi cx-kpi--accent" href="/expert/reviews?status=action"><span class="cx-kpi-label">{{ t('Por revisar', 'To review') }}</span><strong>{{ o.counts.action }}</strong><small>{{ (t('Vence', 'Due') ~ ' ' ~ o.next_due) if o.next_due else t('Nada pendiente', 'Nothing pending') }}</small></a>
+  <a class="cx-kpi" href="/expert/reviews?status=progress"><span class="cx-kpi-label">{{ t('En curso', 'In progress') }}</span><strong>{{ o.counts.progress }}</strong><small>{{ t('Conversaciones y planes en preparación', 'Conversations and plans being prepared') }}</small></a>
+  <a class="cx-kpi" href="/expert/reviews?status=done"><span class="cx-kpi-label">{{ t('Aprobados', 'Approved') }}</span><strong>{{ o.counts.done }}</strong><small>{{ t('Planes con tu firma', 'Plans with your sign-off') }}</small></a>
+  <div class="cx-kpi"><span class="cx-kpi-label">{{ t('Rondas de comentarios', 'Comment rounds') }}</span><strong>{{ o.counts.rounds }}</strong><small>{{ t('Ajustes que pediste al gemelo', 'Adjustments you asked the twin for') }}</small></div>
+</section>
+
+<div class="cx-columns">
+  <div class="cx-stack">
+    <section class="cx-card" aria-labelledby="attention">
+      <div class="cx-card-head"><h2 id="attention">{{ t('Necesita tu atención', 'Needs your attention') }}</h2>{% if o.pending %}<span class="cx-count">{{ o.pending|length }}</span>{% endif %}</div>
+      {% for c in o.pending %}
+      <a class="cx-row" href="/expert/reviews/{{ c.slug }}">
+        <span class="cx-row-icon cx-row-icon--accent">{{ icon('file') }}</span>
+        <span class="cx-row-main"><strong>{{ c.title }}</strong><small>{{ c.owner_name }} · {{ t('versión', 'version') }} <span class="cx-mono">{{ c.version }}</span></small></span>
+        {{ pill(c.label, c.tone) }}
+        <span class="cx-row-meta">{% if c.due_pretty %}{{ t('Vence', 'Due') }} {{ c.due_pretty }}{% endif %}</span>
+        <span class="cx-btn cx-btn--sm cx-btn--primary">{{ t('Revisar', 'Review') }}</span>
+      </a>
+      {% else %}
+      <div class="cx-empty"><span class="cx-add-icon">{{ icon('check') }}</span><strong>{{ t('No hay planes esperándote', 'No plans waiting for you') }}</strong><small>{{ t('Cuando el gemelo termine un plan, aparecerá aquí y te llegará un correo.', 'When the twin finishes a plan it appears here and you get an email.') }}</small></div>
+      {% endfor %}
+    </section>
+
+    <section class="cx-card" aria-labelledby="upcoming">
+      <div class="cx-card-head"><h2 id="upcoming">{{ t('Lo que viene', 'Coming up') }}</h2><a class="cx-link" href="/expert/reviews?status=progress">{{ t('Ver todo', 'See all') }} {{ icon('arrow') }}</a></div>
+      <p class="cx-card-sub">{{ t('Tiendas conversando con tu gemelo. Llegan a tu revisión cuando el plan está armado.', 'Stores talking with your twin. They reach your review once the plan is assembled.') }}</p>
+      {% for c in o.upcoming %}
+      <a class="cx-row" href="/expert/reviews/{{ c.slug }}">
+        <span class="cx-row-icon">{{ icon('store') }}</span>
+        <span class="cx-row-main"><strong>{{ c.title }}</strong><small>{{ c.owner_name }} · {{ t('Etapa', 'Stage') }} {{ c.active_stage or 5 }} {{ t('de 5', 'of 5') }} · {{ c.stage_name }}</small></span>
+        {{ stagebar(c, t) }}
+        {{ pill(c.label, c.tone) }}
+      </a>
+      {% else %}
+      <div class="cx-empty"><small>{{ t('No hay tiendas en curso.', 'No stores in progress.') }}</small></div>
+      {% endfor %}
+    </section>
+  </div>
+
+  <section class="cx-card" aria-labelledby="activity">
+    <div class="cx-card-head"><h2 id="activity">{{ t('Actividad reciente', 'Recent activity') }}</h2></div>
+    <ol class="cx-timeline">
+      {% for a in o.activity %}
+      <li class="cx-timeline-item cx-timeline-item--{{ a.kind }}"><span class="cx-timeline-dot" aria-hidden="true"></span><div><strong>{{ a.title }}</strong><a href="/expert/reviews/{{ a.slug }}">{{ a.store }}</a>{% if a.version or a.detail %}<small>{% if a.version %}<span class="cx-mono">{{ a.version }}</span>{% endif %}{% if a.version and a.detail %} · {% endif %}{{ a.detail }}</small>{% endif %}<time>{{ a.when }}</time></div></li>
+      {% else %}
+      <li class="cx-empty"><small>{{ t('Aún no hay actividad.', 'No activity yet.') }}</small></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

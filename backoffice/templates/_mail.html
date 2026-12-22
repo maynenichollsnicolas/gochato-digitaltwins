@@ -1,0 +1,18 @@
+<section class="bo-stack" id="mail-delivery">
+  <div class="bo-row bo-row--between"><h2 class="gc-h2">{{ t('Entrega de correos','Email delivery') }}</h2><span class="gc-status">{{ t('Configuración disponible','Configuration available') if mail.ready else t('Faltan variables SMTP','SMTP variables missing') }}</span></div>
+  <p>{{ t('Remitente: ','Sender: ') }}{{ mail.sender or t('inicia el servidor desde tu terminal con las variables SMTP.','start the server from your terminal with the SMTP variables.') }}</p>
+  <p class="bo-caption">{{ t('Solo se envían avisos de las tiendas habilitadas aquí. Los registros anteriores quedan intactos. La aceptación SMTP y la llegada a la bandeja son comprobaciones distintas.','Only notices for stores enabled here are sent. Earlier records stay intact. SMTP acceptance and inbox receipt are separate checks.') }}</p>
+  {% set mail_cases = runtime_cases|selectattr('user.simulated')|list %}
+  {% set mail_store = selected_store if selected_store in (mail_cases|map(attribute='user.slug')|list) else (mail_cases[-1].user.slug if mail_cases else '') %}
+  <form class="gc-panel bo-pad bo-stack" action="/mail/settings" method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <h3 class="gc-h3">{{ t('Destino de esta prueba','Test destination') }}</h3>
+    <label class="gc-label" for="mail-store">{{ t('Tienda simulada','Simulated store') }}</label>
+    <select class="bo-input" name="store" id="mail-store" required>{% for case in mail_cases %}<option value="{{ case.user.slug }}" {% if case.user.slug==mail_store %}selected{% endif %}>{{ case.user.company }}</option>{% endfor %}</select>
+    <label class="gc-label" for="mail-recipient">{{ t('Correo para todos los avisos de esta prueba','Email for all notices in this test') }}</label>
+    <input class="bo-input" type="email" name="recipient" id="mail-recipient" required>
+    <button class="gc-btn gc-btn--outline" type="submit">{{ t('Guardar destino y habilitar avisos','Save destination and enable notices') }}</button>
+    <p class="bo-caption">{{ t('La contraseña solo se toma del entorno del servidor; esta pantalla no la pide ni la guarda.','The password comes only from the server environment; this screen never asks for or saves it.') }}</p>
+  </form>
+  {% for row in mail.rows %}<article class="gc-card bo-stack"><div class="bo-row bo-row--between"><h3 class="gc-h3">{{ row.subject }}</h3>{{ status('sent' if row.receipt.get('status')=='sent' else 'pending',t) }}</div><p>{{ row.store }} · {{ row.to }}{% if row.receipt.get('to') %} · {{ row.receipt.to }}{% endif %}</p>{% if row.receipt.get('sent_at') %}<p>{{ t('Aceptado por SMTP: ','Accepted by SMTP: ') }}{{ row.receipt.sent_at }}</p>{% endif %}{% if row.receipt.get('error') %}<p role="status">{{ row.receipt.error }}</p>{% endif %}<form action="/mail/{{ row.key }}/resend" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ resend_id }}"><button class="gc-btn gc-btn--outline gc-btn--sm" type="submit">{{ t('Reenviar este aviso','Resend this notice') }}</button></form></article>{% else %}<p class="bo-caption">{{ t('Todavía no hay avisos para las tiendas habilitadas.','No notices for enabled stores yet.') }}</p>{% endfor %}
+</section>

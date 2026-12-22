@@ -1,0 +1,4 @@
+{% from '_workspace_macros.html' import icon with context %}
+{% from '_office_macros.html' import status %}
+{% set expert = false %}
+{% for a in ws.artifacts %}{% include '_workspace_artifact.html' %}{% endfor %}

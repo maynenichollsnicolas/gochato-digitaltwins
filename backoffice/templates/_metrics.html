@@ -1,0 +1,43 @@
+{# Nicolás's metrics: per-plan unit economics from backoffice/metrics.py (measures of 2026-11-27 in decision-log.md). #}
+{% set M = metrics %}{% set S = M.summary %}
+{% macro usd(x) %}{% if x is none %}—{% else %}${{ '%.2f'|format(x) }}{% endif %}{% endmacro %}
+<section id="metrics" class="bo-stack">
+  <div class="bo-row bo-row--between"><h2 class="gc-h2">{{ t('Métricas por plan', 'Metrics per plan') }}</h2><span class="gc-cite">records/metrics.md · backoffice/metrics.py</span></div>
+  {% if S.all_simulated %}<p class="bo-caption">{{ t('Todas las tiendas son simuladas: cuentan como pruebas, no como clientes del piloto.', 'Every store is simulated: they count as tests, not pilot customers.') }}</p>{% endif %}
+  <section class="bo-metrics" aria-label="{{ t('Resumen de métricas', 'Metrics summary') }}">
+    {% for value, label in [
+      (S.accepted ~ ' / ' ~ S.stores, t('planes aceptados (Caro aprobó y se entregó)', 'accepted plans (Caro approved, delivered)')),
+      (usd(S.model_cost_per_accepted), t('costo en modelos por plan aceptado', 'model cost per accepted plan')),
+      (('—' if S.caro_minutes_per_accepted is none else (S.caro_minutes_per_accepted|round|int) ~ ' min'), t('minutos de Caro por plan aceptado', 'Caro’s minutes per accepted plan')),
+      (usd(S.caro_earns if S.caro_earns is defined else none), t('lo que gana Caro por plan (40%)', 'what Caro earns per plan (40%)')),
+      (usd(S.worth), t('lo que vale un plan (4,5 h de Caro a mano)', 'what a plan is worth (4.5 h of Caro by hand)')),
+      (S.gates_first_try ~ ' / ' ~ S.gates, t('controles aprobados al primer intento', 'gates passed on the first try')),
+      (S.caro_changes ~ ' → ' ~ S.lessons, t('cambios de Caro → lecciones para su gemelo', 'Caro’s changes → lessons for her twin'))
+    ] %}<article class="gc-card"><div class="gc-metric__value">{{ value }}</div><div class="gc-metric__label">{{ label }}</div></article>{% endfor %}
+  </section>
+  <div class="gc-panel bo-table-wrap" role="region" tabindex="0" aria-label="{{ t('Métricas por tienda, tabla desplazable', 'Metrics per store, scrollable table') }}">
+  <form action="/office/metrics/inputs" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}">
+  <table class="bo-table bo-record-table"><thead><tr>{% for label in [t('Tienda','Store'), t('Aceptado','Accepted'), t('Ejecuciones','Runs'), t('Costo modelos','Model cost'), t('Min. agentes','Agent min'), t('Controles 1er intento','Gates 1st try'), t('Min. dueño','Owner min'), t('Min. Caro','Caro min'), t('Min. Nicolás','Nicolás min'), t('Cambios de Caro','Caro’s changes'), t('Costo total','Total cost'), t('Gana Caro','Caro earns')] %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead><tbody>
+  {% for m in M.stores %}<tr>
+    <th scope="row">{{ m.title }}{% if m.simulated %} <span class="bo-caption">· {{ t('simulada','simulated') }}</span>{% endif %}<div class="bo-caption">{{ m.state }}</div></th>
+    <td>{% if m.accepted %}{{ t('sí','yes') }}{% elif m.reopened %}{{ t('reabierto','reopened') }}{% else %}{{ t('no','no') }}{% endif %}</td>
+    <td>{{ m.runs }}</td>
+    <td title="{% for k, v in m.cost_by_kind|dictsort %}{{ k }} ${{ '%.2f'|format(v) }}; {% endfor %}">{{ usd(m.model_cost) }}</td>
+    <td>{{ m.agent_minutes|round|int }}</td>
+    <td>{{ m.gates_first_try }}/{{ m.gates }}</td>
+    <td>{{ m.owner_minutes|round|int }}</td>
+    <td><input class="gc-input" style="width:5.5em" inputmode="decimal" name="caro_minutes:{{ m.store }}" value="{{ (M.given.stores.get(m.store) or {}).get('caro_minutes') if (M.given.stores.get(m.store) or {}).get('caro_minutes') is not none else '' }}" placeholder="{{ m.caro_minutes|round|int }}" aria-label="{{ t('Minutos de Caro','Caro’s minutes') }} {{ m.title }}"><div class="bo-caption">{{ {'measured on her review pages': t('medido en sus páginas','measured on her pages'), 'entered by Nicolás': t('escrito por ti','entered by you'), 'not measured': t('sin medir','not measured')}[m.caro_minutes_source] }}</div></td>
+    <td><input class="gc-input" style="width:5.5em" inputmode="decimal" name="nicolas_minutes:{{ m.store }}" value="{{ '' if m.nicolas_minutes is none else m.nicolas_minutes|round|int }}" aria-label="{{ t('Tus minutos','Your minutes') }} {{ m.title }}"></td>
+    <td>{{ m.caro_comments + m.definitions_rejected }}</td>
+    <td>{{ usd(m.total_cost) }}</td>
+    <td>{{ usd(m.caro_earns) }}</td>
+  </tr>{% endfor %}
+  </tbody></table>
+  <div class="bo-row" style="gap:12px;align-items:end;flex-wrap:wrap;margin-top:12px">
+    <label class="bo-stack" style="gap:4px"><span class="bo-caption">{{ t('Precio por plan (USD)','Price per plan (USD)') }}</span><input class="gc-input" style="width:8em" inputmode="decimal" name="price_usd" value="{{ '' if M.given.price_usd is none else M.given.price_usd }}"></label>
+    <button class="gc-btn gc-btn--outline" type="submit">{{ t('Guardar precio y minutos','Save price and minutes') }}</button>
+  </div>
+  </form>
+  </div>
+  <form action="/office/metrics/write" method="post" class="bo-row" style="gap:12px;align-items:center"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="gc-btn gc-btn--primary" type="submit">{{ t('Escribir records/metrics.md','Write records/metrics.md') }}</button><span class="bo-caption">{{ t('El registro detrás de cada número: cada cifra nombra su archivo. Caro a $80/h, tú a $100/h, Caro recibe 40% del precio.','The record behind each number: every figure names its file. Caro at $80/h, you at $100/h, Caro gets 40% of the price.') }}</span></form>
+</section>

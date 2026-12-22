@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block page_title %}{{ t('Iniciar sesión', 'Sign in') }} · GoChato{% endblock %}
+{% block scripts %}{% endblock %}
+{% block navigation %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="lg-page">
+  <section class="lg-aside" aria-hidden="true">
+    <img class="gc-logo lg-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="">
+    <div class="lg-aside-copy">
+      <p class="lg-kicker">{{ t('Gemelos digitales de expertos', 'Digital twins of experts') }}</p>
+      <h2>{{ t('El método de un experto, trabajando para tu negocio.', 'An expert’s method, working for your business.') }}</h2>
+      <ul class="lg-points">
+        <li><span>1</span>{{ t('Conversas con la IA entrenada por el experto.', 'Talk with the AI trained by the expert.') }}</li>
+        <li><span>2</span>{{ t('Lo que confirmas se vuelve tu plan, paso a paso.', 'What you confirm becomes your plan, step by step.') }}</li>
+        <li><span>3</span>{{ t('El experto revisa y aprueba la versión final.', 'The expert reviews and approves the final version.') }}</li>
+      </ul>
+    </div>
+    <figure class="lg-photo"><img src="{{ url_for('static',path='images/tienda-en-marcha.png') }}" alt="" width="1536" height="1024"><figcaption>{{ t('Imagen ilustrativa generada con IA', 'Illustrative AI-generated image') }}</figcaption></figure>
+  </section>
+  <section class="lg-main">
+    <div class="lg-top"><a class="lg-lang" href="/lang/{{ 'en' if lang == 'es' else 'es' }}?back={{ ('/?next=' ~ next if next else '/')|urlencode }}" lang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a></div>
+    <div class="lg-card">
+      <img class="gc-logo lg-card-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="GoChato">
+      <h1>{{ t('Inicia sesión', 'Sign in') }}</h1>
+      <p class="lg-sub">{{ t('Entra a tu espacio de GoChato.', 'Enter your GoChato workspace.') }}</p>
+      {% if error %}<p class="lg-error" role="alert">{{ error }}</p>{% endif %}
+      <form class="lg-form" action="/login" method="post">
+        <input type="hidden" name="next" value="{{ next }}">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label class="lg-field"><span>{{ t('Correo', 'Email') }}</span><input name="email" type="email" autocomplete="username" required maxlength="254" value="{{ email }}" placeholder="{{ t('tu@correo.com', 'you@email.com') }}" {% if not email %}autofocus{% endif %}></label>
+        <label class="lg-field"><span>{{ t('Contraseña', 'Password') }}</span><input name="password" type="password" autocomplete="current-password" required maxlength="200" {% if email %}autofocus{% endif %}></label>
+        <button class="lg-submit" type="submit">{{ t('Entrar', 'Sign in') }}</button>
+      </form>
+      <p class="lg-alt">{{ t('¿Tienes una tienda y aún no tienes cuenta?', 'Own a store and don’t have an account?') }} <a href="/signup?lang={{ lang }}">{{ t('Crea tu cuenta', 'Create your account') }}</a></p>
+    </div>
+    <p class="lg-foot">{{ t('Un solo acceso para dueños de tienda, expertos y el equipo de GoChato.', 'One sign-in for store owners, experts and the GoChato team.') }}</p>
+  </section>
+</div>
+{% endblock %}

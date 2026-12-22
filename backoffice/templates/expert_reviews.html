@@ -1,0 +1,40 @@
+{% extends '_console.html' %}
+{% from '_cx_macros.html' import pill, stagebar with context %}
+{% block page_title %}{{ t('Revisiones', 'Reviews') }} · GoChato{% endblock %}
+{% block page %}
+<header class="cx-header">
+  <div>
+    <p class="cx-eyebrow">{{ t('Revisiones', 'Reviews') }}</p>
+    <h1>{{ t('Planes de tus clientes', 'Your clients’ plans') }}</h1>
+    <p class="cx-lede">{{ t('Cada tienda que conversa con tu gemelo, en qué etapa va y qué necesita de ti.', 'Every store working with your twin, where it is and what it needs from you.') }}</p>
+  </div>
+</header>
+<div class="cx-toolbar">
+  <nav class="cx-tabs" aria-label="{{ t('Filtrar por estado', 'Filter by status') }}">
+    {% for f in filters %}<a href="/expert/reviews?status={{ f.key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}" {% if f.key == status %}aria-current="page"{% endif %}>{{ f.label }}<span>{{ f.count }}</span></a>{% endfor %}
+  </nav>
+  <form class="cx-search" action="/expert/reviews" method="get" role="search"><input type="hidden" name="status" value="{{ status }}">{{ icon('search') }}<label class="ws-sr-only" for="q">{{ t('Buscar tienda', 'Search store') }}</label><input id="q" name="q" value="{{ q }}" placeholder="{{ t('Buscar tienda o dueña…', 'Search store or owner…') }}"></form>
+</div>
+<div class="cx-card cx-card--flush">
+  <div class="cx-table-wrap" tabindex="0">
+  <table class="cx-table">
+    <thead><tr><th scope="col">{{ t('Tienda', 'Store') }}</th><th scope="col">{{ t('Estado', 'Status') }}</th><th scope="col">{{ t('Avance', 'Progress') }}</th><th scope="col">{{ t('Versión', 'Version') }}</th><th scope="col">{{ t('Vence', 'Due') }}</th><th scope="col">{{ t('Última actividad', 'Last activity') }}</th><th scope="col"><span class="ws-sr-only">{{ t('Acción', 'Action') }}</span></th></tr></thead>
+    <tbody>
+    {% for c in cases %}
+      <tr class="{{ 'cx-tr--action' if c.needs_expert }}">
+        <td><a class="cx-cell-link" href="/expert/reviews/{{ c.slug }}"><span class="cx-store-mark">{{ c.title[:1] }}</span><span><strong>{{ c.title }}</strong><small>{{ c.owner_name }}</small></span></a></td>
+        <td>{{ pill(c.label, c.tone) }}</td>
+        <td><div class="cx-progress-cell">{{ stagebar(c, t) }}<small>{{ t('Plan entregado', 'Plan delivered') if c.delivered else (c.stage_name if c.started else t('Sin iniciar', 'Not started')) }}</small></div></td>
+        <td>{% if c.version %}<span class="cx-mono">{{ c.version }}</span>{% if c.rounds %}<small class="cx-muted"> · {{ c.rounds }} {{ t('ronda' if c.rounds == 1 else 'rondas', 'round' if c.rounds == 1 else 'rounds') }}</small>{% endif %}{% else %}<span class="cx-muted">—</span>{% endif %}</td>
+        <td>{{ c.due_pretty or '—' }}</td>
+        <td class="cx-muted">{{ c.last_pretty or '—' }}</td>
+        <td class="cx-td-action">{% if c.needs_expert %}<a class="cx-btn cx-btn--sm cx-btn--primary" href="/expert/reviews/{{ c.slug }}">{{ t('Revisar', 'Review') }}</a>{% elif c.has_plan %}<a class="cx-btn cx-btn--sm cx-btn--ghost" href="/expert/reviews/{{ c.slug }}">{{ t('Ver plan', 'View plan') }}</a>{% else %}<a class="cx-btn cx-btn--sm cx-btn--ghost" href="/expert/reviews/{{ c.slug }}">{{ t('Ver avance', 'View progress') }}</a>{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7"><div class="cx-empty"><span class="cx-add-icon">{{ icon('inbox') }}</span><strong>{{ t('Nada por aquí', 'Nothing here') }}</strong><small>{{ t('No hay tiendas con este filtro.', 'No stores match this filter.') }}</small></div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

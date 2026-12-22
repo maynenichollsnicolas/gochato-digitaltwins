@@ -1,446 +1,62 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="htmx-config" content='{"selfRequestsOnly":true,"allowEval":false,"includeIndicatorStyles":false}'>
-  <title>Tu espacio · GoChato</title>
+  <meta name="description" content="An AI product case study by Nicolás Mayne-Nicholls. Explore GoChato’s store owner and expert review workflows.">
+  <title>GoChato Digital Twins · Nicolás Mayne-Nicholls</title>
   <link rel="icon" type="image/svg+xml" href="design-system/assets/gochato-logo.svg">
   <link rel="stylesheet" href="design-system/index.css">
-  <link rel="stylesheet" href="static/brand.css">
-  <link rel="stylesheet" href="static/app.css">
-  <link rel="stylesheet" href="static/console.css">
-  <script src="static/workspace.js" defer></script>
+  <link rel="stylesheet" href="static/portfolio.css">
 </head>
-<body class="bo-app">
-  <a class="bo-skip gc-btn gc-btn--primary" href="#main">Saltar al contenido</a>
-
-  <main id="main" tabindex="-1">
-<div class="ws-app" data-live="false" data-demo="true" data-expert="false" data-initial="plan" data-plan-version="2" data-document-open="true" data-mobile-view="chat">
-  <span class="ws-token-measure" aria-hidden="true"></span>
-  <aside class="ws-sidebar" aria-label="Tu espacio">
-
-    <a class="ws-brand" href="index.html"><img class="gc-logo" src="design-system/assets/gochato-logo.svg" alt="GoChato"></a>
-    <div class="ws-store"><span class="ws-store-avatar">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg></span><span><strong>Luma</strong><small>Tienda de ejemplo</small></span></div>
-
-    <div id="ws-progress">
-    <div class="ws-journey"><p class="ws-nav-label">Tu avance <span>5 / 5</span></p><ol class="ws-stepper" aria-label="Las cinco etapas del plan"><li class="ws-step ws-step--approved"  title="Conocer tu negocio · Aprobado por Elena"><span class="ws-step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="ws-step-text"><span class="ws-step-name">Conocer tu negocio</span><span class="ws-sr-only"> · </span><small>Aprobado por Elena</small></span></li><li class="ws-step ws-step--approved"  title="Tus objetivos · Aprobado por Elena"><span class="ws-step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="ws-step-text"><span class="ws-step-name">Tus objetivos</span><span class="ws-sr-only"> · </span><small>Aprobado por Elena</small></span></li><li class="ws-step ws-step--approved"  title="Tu ROAS · Aprobado por Elena"><span class="ws-step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="ws-step-text"><span class="ws-step-name">Tu ROAS</span><span class="ws-sr-only"> · </span><small>Aprobado por Elena</small></span></li><li class="ws-step ws-step--approved"  title="Tu estructura · Aprobado por Elena"><span class="ws-step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="ws-step-text"><span class="ws-step-name">Tu estructura</span><span class="ws-sr-only"> · </span><small>Aprobado por Elena</small></span></li><li class="ws-step ws-step--approved"  title="Tu plan, revisado por Elena · Aprobado por Elena"><span class="ws-step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="ws-step-text"><span class="ws-step-name">Tu plan, revisado por Elena</span><span class="ws-sr-only"> · </span><small>Aprobado por Elena</small></span></li></ol></div></div>
-
-    <nav class="ws-library" aria-label="Conversación y documentos"><p class="ws-nav-label">Tu trabajo</p>
-<button class="ws-nav-item" type="button" data-action="conversation">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg><strong>Conversación</strong></button>
-<div class="ws-nav-divider"></div>
-<p class="ws-nav-label">Documentos <span>4</span></p>
-<button type="button" class="ws-nav-item" data-open-artifact="diagnosis">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Así está tu tienda</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="objectives">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Lo que queremos lograr</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="roas">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Los números de tu plan</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="plan">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Tu plan para Meta</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button></nav>
-    <div class="ws-sidebar-bottom">
-
-
-      <a class="ws-mode-link" href="expert-es.html">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg><span>Vista de la experta</span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      <div class="ws-person"><span class="ws-avatar">T</span><span><strong>Tu cuenta</strong><small>Dueño de tienda</small></span><a class="ws-text-button" href="owner-en.html" lang="en">EN</a></div>
-
-    </div>
-  </aside>
-  <div class="ws-shell">
-    <header class="ws-topbar">
-      <button type="button" class="ws-icon-button ws-mobile-only" data-action="library" aria-label="Abrir navegación y documentos">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <div class="ws-project"><span class="ws-project-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><div><h1>Tu plan para Meta</h1><p>Luma <span aria-hidden="true">/</span> Trabajemos en esto</p></div></div>
-      <a class="ws-text-button" href="expert-es.html">Vista de la experta
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-
-    </header>
-    <div class="ws-context-bar"><div class="ws-context-label">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><strong>Demo interactiva</strong><span>Tienda, conversación y cifras ficticias</span></div><button type="button" class="ws-text-button" data-action="reset">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg><span>Reiniciar</span></button></div>
-    <div class="ws-mobile-tabs" role="group" aria-label="Vista del espacio de trabajo"><button type="button" data-mobile-view="chat" aria-pressed="true">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg>Chat</button><button type="button" data-action="show-document" aria-pressed="false">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Documento</button></div>
-    <div class="ws-workarea">
-      <section class="ws-chat" aria-labelledby="ws-chat-heading">
-        <div class="ws-chat-heading"><span class="ws-assistant-avatar">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><div><h2 id="ws-chat-heading">El gemelo de Elena</h2><p>Demo · Conversación con respuestas preparadas</p></div><button class="ws-icon-button" type="button" data-action="show-document" aria-label="Abrir documento al lado">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4V4Zm9 0v16"/></svg></button></div>
-        <div class="ws-thread" id="ws-thread" role="log" aria-label="Conversación" aria-relevant="additions" aria-live="polite">
-          <div class="ws-thread-marker">Luma y Elena son ficticias. Las acciones de esta demo se reinician al recargar.</div>
-          <article class="ws-message ws-message--user" data-message-id="demo-1"><div class="ws-message-author">Tú</div><div class="ws-message-body bo-prose"><p>Ya revisé mis objetivos. ¿Cómo seguimos?</p>
-</div></article><article class="ws-message ws-message--assistant" data-message-id="demo-2"><div class="ws-message-author">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>Gemelo de Elena <span class="ws-ai-label">IA</span></div><div class="ws-message-body bo-prose"><p>Tu plan ya está listo en este ejemplo. Elena revisó esta versión y puedes recorrerla al lado, sin salir de la conversación.</p>
-<p>Partamos por cómo se conectan tus campañas y qué necesitas preparar.</p>
-</div><div class="ws-message-artifacts"><button type="button" class="ws-artifact-card" data-open-artifact="plan">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Tu plan para Meta</strong><small>Versión 2 · Abrir documento</small></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-</button></div></article><article class="ws-message ws-message--assistant" data-message-id="demo-3"><div class="ws-message-author">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>Gemelo de Elena <span class="ws-ai-label">IA</span></div><div class="ws-message-body bo-prose"><p>También dejé a mano el diagnóstico y los números que fuimos construyendo. Si aparece una duda, abre el documento y conversemos sobre esa parte.</p>
-</div><div class="ws-message-artifacts"><button type="button" class="ws-artifact-card" data-open-artifact="diagnosis">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Así está tu tienda</strong><small>Versión 1 · Abrir documento</small></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-</button><button type="button" class="ws-artifact-card" data-open-artifact="roas">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Los números de tu plan</strong><small>Versión 1 · Abrir documento</small></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-</button></div></article>
-
-
-        </div>
-        <div class="ws-composer-area">
-
-          <div class="ws-suggestions" aria-label="Prueba una de estas tareas"><button type="button" class="ws-suggestion" data-suggestion="roas">Explícame el ROAS
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="ws-suggestion" data-suggestion="changes">Ver qué cambió
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="ws-suggestion" data-suggestion="steps">¿Por dónde empiezo?
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-          <div class="ws-selection" hidden><span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg><span data-selection-label></span></span><button type="button" class="ws-icon-button" data-action="clear-context" aria-label="Quitar contexto del mensaje">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-          <form id="ws-composer" class="ws-composer" action="index.html" method="get"><label class="ws-sr-only" for="ws-message">Mensaje para tu asistente</label><textarea id="ws-message" rows="2" maxlength="2000" placeholder="Pregunta sobre tu plan o abre un documento…" ></textarea><div class="ws-composer-bottom"><button type="button" class="ws-icon-button" data-action="library" aria-label="Añadir contexto de un documento">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></button><span>Mensaje de prueba</span><button type="submit" class="ws-send" aria-label="Enviar mensaje de prueba" disabled>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></form>
-          <p class="ws-composer-note">Demo: respuestas preparadas. Los mensajes no se envían ni se guardan.</p>
-        </div>
-      </section>
-      <section class="ws-document" aria-label="Documento abierto">
-
-<article class="ws-artifact" id="artifact-diagnosis" data-artifact="diagnosis" aria-labelledby="title-diagnosis" hidden>
-  <header class="ws-document-toolbar"><span class="ws-document-kind">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Documento <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Ampliar documento" aria-pressed="false">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Cerrar documento">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
-  <div class="ws-artifact-heading"><div class="ws-document-status" >
-
-<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmado por ti</span><small>Pendiente de la revisión de Elena</small></div><h2 id="title-diagnosis">Así está tu tienda</h2><p>El punto de partida que construimos contigo.</p></div>
-  <div class="ws-document-tabs" role="tablist" aria-label="Vistas del documento"><button type="button" role="tab" id="tab-diagnosis-content" aria-controls="pane-diagnosis-content" aria-selected="true" data-tab="content">Contenido</button><button type="button" role="tab" id="tab-diagnosis-changes" aria-controls="pane-diagnosis-changes" aria-selected="false" tabindex="-1" data-tab="changes">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>Qué cambió</button><button type="button" role="tab" id="tab-diagnosis-sources" aria-controls="pane-diagnosis-sources" aria-selected="false" tabindex="-1" data-tab="sources">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Fuentes</button></div>
-  <div class="ws-artifact-scroll">
-    <div id="pane-diagnosis-content" role="tabpanel" aria-labelledby="tab-diagnosis-content" data-tab-panel="content" tabindex="0">
-      <nav class="ws-outline" aria-label="En este documento"><button class="ws-outline-item" type="button" data-jump="section-diagnosis-0" >Luma</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-1" >Lo que hace especial a Luma</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-2" >Lo que queremos entender</button><button class="ws-outline-item" type="button" data-jump="section-diagnosis-3" >Confirmado contigo</button></nav>
-      <section class="ws-document-section" id="section-diagnosis-0" data-section-kind="photo" >
-        <div class="ws-section-heading"><h3>Luma</h3><button type="button" class="ws-comment-button" data-comment="Luma" data-comment-artifact="diagnosis" aria-label="Comentar: Luma">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <figure class="ws-store-photo"><img src="static/images/tienda-en-marcha.png" alt="Taller de una tienda ilustrativa" loading="lazy" width="1536" height="1024"><figcaption>Imagen ilustrativa generada con IA</figcaption></figure><p class="ws-document-lead">Objetos para la casa, elegidos con calma.</p>
-
-
-      </section><section class="ws-document-section" id="section-diagnosis-1" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Lo que hace especial a Luma</h3><button type="button" class="ws-comment-button" data-comment="Lo que hace especial a Luma" data-comment-artifact="diagnosis" aria-label="Comentar: Lo que hace especial a Luma">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-    <p>Una tienda de objetos para la casa que vende por su sitio e Instagram. Sus productos se compran para regalar y para renovar espacios cotidianos.</p>
-
-  </div>
-
-      </section><section class="ws-document-section" id="section-diagnosis-2" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Lo que queremos entender</h3><button type="button" class="ws-comment-button" data-comment="Lo que queremos entender" data-comment-artifact="diagnosis" aria-label="Comentar: Lo que queremos entender">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-    <p>Qué productos atraen a nuevos compradores y cuáles ayudan a que vuelvan. El primer paso es ordenar lo que ya sabemos, antes de abrir más campañas.</p>
-
-  </div>
-
-      </section><section class="ws-document-section" id="section-diagnosis-3" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Confirmado contigo</h3><button type="button" class="ws-comment-button" data-comment="Confirmado contigo" data-comment-artifact="diagnosis" aria-label="Comentar: Confirmado contigo">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-    <ul>
-<li>Vendes por tu sitio e Instagram.</li>
-<li>Preparas los pedidos en tu taller.</li>
-<li>Tienes fotos de producto y puedes grabar videos cortos.</li>
-</ul>
-
-  </div>
-
-      </section>
-
-
-
-    </div>
-    <div id="pane-diagnosis-changes" role="tabpanel" aria-labelledby="tab-diagnosis-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Cambios entre versiones</p><h3>Qué cambió y por qué</h3><p class="ws-muted">No hay un resumen de cambios disponible para este documento.</p></div></div>
-    <div id="pane-diagnosis-sources" role="tabpanel" aria-labelledby="tab-diagnosis-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">De dónde viene</p><h3>Contexto de este documento</h3><p class="ws-muted">Estas referencias también son ficticias. Sirven para mostrar cómo volver a los antecedentes del trabajo.</p><span class="gc-cite ws-source">demo/owner-answers · ejemplo ficticio</span><span class="gc-cite">Versión <span >1</span></span><span class="gc-cite ws-source" >demo-diagnosis-1</span></div></div>
-  </div>
-
-
-</article>
-<article class="ws-artifact" id="artifact-objectives" data-artifact="objectives" aria-labelledby="title-objectives" hidden>
-  <header class="ws-document-toolbar"><span class="ws-document-kind">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Documento <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Ampliar documento" aria-pressed="false">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Cerrar documento">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
-  <div class="ws-artifact-heading"><div class="ws-document-status" >
-
-<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmado por ti</span><small>Pendiente de la revisión de Elena</small></div><h2 id="title-objectives">Lo que queremos lograr</h2><p>Un objetivo compartido para las próximas cuatro semanas.</p></div>
-  <div class="ws-document-tabs" role="tablist" aria-label="Vistas del documento"><button type="button" role="tab" id="tab-objectives-content" aria-controls="pane-objectives-content" aria-selected="true" data-tab="content">Contenido</button><button type="button" role="tab" id="tab-objectives-changes" aria-controls="pane-objectives-changes" aria-selected="false" tabindex="-1" data-tab="changes">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>Qué cambió</button><button type="button" role="tab" id="tab-objectives-sources" aria-controls="pane-objectives-sources" aria-selected="false" tabindex="-1" data-tab="sources">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Fuentes</button></div>
-  <div class="ws-artifact-scroll">
-    <div id="pane-objectives-content" role="tabpanel" aria-labelledby="tab-objectives-content" data-tab-panel="content" tabindex="0">
-      <nav class="ws-outline" aria-label="En este documento"><button class="ws-outline-item" type="button" data-jump="section-objectives-0" >El objetivo</button><button class="ws-outline-item" type="button" data-jump="section-objectives-1" >Cómo lo vamos a mirar</button></nav>
-      <section class="ws-document-section" id="section-objectives-0" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>El objetivo</h3><button type="button" class="ws-comment-button" data-comment="El objetivo" data-comment-artifact="objectives" aria-label="Comentar: El objetivo">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-
-
-
-    <p><strong>Entender qué productos y mensajes ayudan a Luma a conseguir nuevos compradores.</strong></p>
-<p>La idea de esta muestra es que puedas ver cómo un objetivo se transforma en un documento y sigue disponible mientras conversas.</p>
-
-  </div>
-
-      </section><section class="ws-document-section" id="section-objectives-1" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Cómo lo vamos a mirar</h3><button type="button" class="ws-comment-button" data-comment="Cómo lo vamos a mirar" data-comment-artifact="objectives" aria-label="Comentar: Cómo lo vamos a mirar">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-
-
-
-    <ul>
-<li>Las compras que registra la tienda.</li>
-<li>El gasto de las campañas.</li>
-<li>Los anuncios y productos que despiertan interés.</li>
-</ul>
-<p>En una tienda real, cada línea tendrá su punto de partida y su fuente.</p>
-
-  </div>
-
-      </section>
-
-
-
-    </div>
-    <div id="pane-objectives-changes" role="tabpanel" aria-labelledby="tab-objectives-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Cambios entre versiones</p><h3>Qué cambió y por qué</h3><p class="ws-muted">No hay un resumen de cambios disponible para este documento.</p></div></div>
-    <div id="pane-objectives-sources" role="tabpanel" aria-labelledby="tab-objectives-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">De dónde viene</p><h3>Contexto de este documento</h3><p class="ws-muted">Estas referencias también son ficticias. Sirven para mostrar cómo volver a los antecedentes del trabajo.</p><span class="gc-cite ws-source">demo/objective · ejemplo ficticio</span><span class="gc-cite">Versión <span >1</span></span><span class="gc-cite ws-source" >demo-objectives-1</span></div></div>
-  </div>
-
-
-</article>
-<article class="ws-artifact" id="artifact-roas" data-artifact="roas" aria-labelledby="title-roas" hidden>
-  <header class="ws-document-toolbar"><span class="ws-document-kind">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Documento <span class="ws-document-version gc-cite">v<span >1</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Ampliar documento" aria-pressed="false">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Cerrar documento">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
-  <div class="ws-artifact-heading"><div class="ws-document-status" >
-
-<span class="gc-verdict gc-verdict--gray"><span class="gc-verdict__mark" aria-hidden="true"></span>Confirmado por ti</span><small>Pendiente de la revisión de Elena</small></div><h2 id="title-roas">Los números de tu plan</h2><p>La relación entre lo que inviertes y lo que vendes.</p></div>
-  <div class="ws-document-tabs" role="tablist" aria-label="Vistas del documento"><button type="button" role="tab" id="tab-roas-content" aria-controls="pane-roas-content" aria-selected="true" data-tab="content">Contenido</button><button type="button" role="tab" id="tab-roas-changes" aria-controls="pane-roas-changes" aria-selected="false" tabindex="-1" data-tab="changes">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>Qué cambió</button><button type="button" role="tab" id="tab-roas-sources" aria-controls="pane-roas-sources" aria-selected="false" tabindex="-1" data-tab="sources">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Fuentes</button></div>
-  <div class="ws-artifact-scroll">
-    <div id="pane-roas-content" role="tabpanel" aria-labelledby="tab-roas-content" data-tab-panel="content" tabindex="0">
-      <nav class="ws-outline" aria-label="En este documento"><button class="ws-outline-item" type="button" data-jump="section-roas-0" >¿Qué significa ROAS?</button><button class="ws-outline-item" type="button" data-jump="section-roas-1" >Un ejemplo sencillo</button><button class="ws-outline-item" type="button" data-jump="section-roas-2" >Siempre a mano</button></nav>
-      <section class="ws-document-section" id="section-roas-0" data-section-kind="roas" >
-        <div class="ws-section-heading"><h3>¿Qué significa ROAS?</h3><button type="button" class="ws-comment-button" data-comment="¿Qué significa ROAS?" data-comment-artifact="roas" aria-label="Comentar: ¿Qué significa ROAS?">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="ws-roas-visual"><span>ROAS</span><div>Ventas atribuidas a los anuncios ÷ gasto en anuncios</div></div>
-
-
-      </section><section class="ws-document-section" id="section-roas-1" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Un ejemplo sencillo</h3><button type="button" class="ws-comment-button" data-comment="Un ejemplo sencillo" data-comment-artifact="roas" aria-label="Comentar: Un ejemplo sencillo">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-
-
-
-    <p>Si gastas $10.000 en anuncios y se atribuyen $30.000 en ventas, el ROAS es 3. Esto compara ventas con gasto publicitario; no significa que hayas ganado $20.000, porque todavía faltan los otros costos.</p>
-<p><strong>Este ejemplo no fija una meta para tu tienda.</strong> En el proceso real, la calculamos con tus propios costos.</p>
-
-  </div>
-
-      </section><section class="ws-document-section" id="section-roas-2" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Siempre a mano</h3><button type="button" class="ws-comment-button" data-comment="Siempre a mano" data-comment-artifact="roas" aria-label="Comentar: Siempre a mano">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-    <p>Puedes abrir esta explicación desde la conversación y preguntar sobre ella sin cerrar el plan que estás revisando.</p>
-
-  </div>
-
-      </section>
-
-
-
-    </div>
-    <div id="pane-roas-changes" role="tabpanel" aria-labelledby="tab-roas-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Cambios entre versiones</p><h3>Qué cambió y por qué</h3><p class="ws-muted">No hay un resumen de cambios disponible para este documento.</p></div></div>
-    <div id="pane-roas-sources" role="tabpanel" aria-labelledby="tab-roas-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">De dónde viene</p><h3>Contexto de este documento</h3><p class="ws-muted">Estas referencias también son ficticias. Sirven para mostrar cómo volver a los antecedentes del trabajo.</p><span class="gc-cite ws-source">demo/roas-explanation · ejemplo aritmético</span><span class="gc-cite">Versión <span >1</span></span><span class="gc-cite ws-source" >demo-roas-1</span></div></div>
-  </div>
-
-
-</article>
-<article class="ws-artifact" id="artifact-plan" data-artifact="plan" aria-labelledby="title-plan" >
-  <header class="ws-document-toolbar"><span class="ws-document-kind">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg>Documento <span class="ws-document-version gc-cite">v<span data-plan-version-label>2</span></span></span><div class="ws-document-actions"><button type="button" class="ws-icon-button" data-action="expand" aria-label="Ampliar documento" aria-pressed="false">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="ws-icon-button" data-action="close-document" aria-label="Cerrar documento">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
-  <div class="ws-artifact-heading"><div class="ws-document-status" data-plan-status>
-
-<span class="gc-verdict gc-verdict--fail"><span class="gc-verdict__mark" aria-hidden="true"></span>Aprobado por Elena</span></div><h2 id="title-plan">Tu plan para Meta</h2><p>Luma · Un camino claro para las próximas cuatro semanas.</p></div>
-  <div class="ws-document-tabs" role="tablist" aria-label="Vistas del documento"><button type="button" role="tab" id="tab-plan-content" aria-controls="pane-plan-content" aria-selected="true" data-tab="content">Contenido</button><button type="button" role="tab" id="tab-plan-changes" aria-controls="pane-plan-changes" aria-selected="false" tabindex="-1" data-tab="changes">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg>Qué cambió</button><button type="button" role="tab" id="tab-plan-sources" aria-controls="pane-plan-sources" aria-selected="false" tabindex="-1" data-tab="sources">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 5-2 2a3 3 0 0 0 4 4l4-4m-3-8 4-4a3 3 0 0 1 4 4l-2 2"/></svg>Fuentes</button></div>
-  <div class="ws-artifact-scroll">
-    <div id="pane-plan-content" role="tabpanel" aria-labelledby="tab-plan-content" data-tab-panel="content" tabindex="0">
-      <nav class="ws-outline" aria-label="En este documento"><button class="ws-outline-item" type="button" data-jump="section-plan-0" >Una mirada al plan</button><button class="ws-outline-item" type="button" data-jump="section-plan-1" >Así se conectan tus campañas</button><button class="ws-outline-item" type="button" data-jump="section-plan-2" >Qué mostrar en los anuncios</button><button class="ws-outline-item" type="button" data-jump="section-plan-3" >Tus próximos pasos</button></nav>
-      <section class="ws-document-section" id="section-plan-0" data-section-kind="overview" >
-        <div class="ws-section-heading"><h3>Una mirada al plan</h3><button type="button" class="ws-comment-button" data-comment="Una mirada al plan" data-comment-artifact="plan" aria-label="Comentar: Una mirada al plan">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <p class="ws-document-lead">Presentar Luma, mostrar sus productos en uso y acompañar a quienes ya la conocen.</p><div class="ws-plan-facts"><div><span>Horizonte</span><strong>4 semanas</strong></div><div><span>Inversión ilustrativa</span><strong>$300.000</strong></div><div><span>Canal</span><strong>Meta Ads</strong></div></div><p class="ws-small ws-muted">Cifras ficticias para explorar la interfaz.</p>
-
-
-      </section><section class="ws-document-section" id="section-plan-1" data-section-kind="campaigns" >
-        <div class="ws-section-heading"><h3>Así se conectan tus campañas</h3><button type="button" class="ws-comment-button" data-comment="Así se conectan tus campañas" data-comment-artifact="plan" aria-label="Comentar: Así se conectan tus campañas">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <p class="ws-muted">Una vista ilustrativa de la estructura. Los nombres y montos son ficticios.</p><div class="ws-campaign-tree"><div class="ws-campaign-root">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Zm6 16v-6h6v6"/></svg> Luma <span>$300.000</span></div><div class="ws-campaign-branches"><div class="ws-campaign"><span class="ws-campaign-number">01</span><h4>Descubrir Luma</h4><p >Personas que todavía no te conocen</p><strong>$180.000</strong><span class="ws-small ws-muted">Ejemplo mensual</span></div><div class="ws-campaign"><span class="ws-campaign-number">02</span><h4>Volver a mirar</h4><p >Personas que ya mostraron interés</p><strong>$120.000</strong><span class="ws-small ws-muted">Ejemplo mensual</span></div></div></div>
-
-
-      </section><section class="ws-document-section" id="section-plan-2" data-section-kind="prose" >
-        <div class="ws-section-heading"><h3>Qué mostrar en los anuncios</h3><button type="button" class="ws-comment-button" data-comment="Qué mostrar en los anuncios" data-comment-artifact="plan" aria-label="Comentar: Qué mostrar en los anuncios">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <div class="bo-prose">
-
-
-
-
-
-
-
-
-
-
-
-    <p><strong>Un producto, en una situación real.</strong></p>
-<p>En esta muestra, el documento reúne la idea, los materiales y los pasos para preparar una campaña. Puedes comentar una parte concreta y seguir conversando sobre ella al lado.</p>
-
-  </div>
-
-      </section><section class="ws-document-section" id="section-plan-3" data-section-kind="checklist" >
-        <div class="ws-section-heading"><h3>Tus próximos pasos</h3><button type="button" class="ws-comment-button" data-comment="Tus próximos pasos" data-comment-artifact="plan" aria-label="Comentar: Tus próximos pasos">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 5V4Zm4 4h8m-8 4h5"/></svg></button></div>
-
-        <p class="ws-muted">Marca los pasos para probar la interacción. Se reinician al recargar esta demo.</p><ul class="bo-checklist ws-checklist"><li><label class="bo-checklist__item"><input type="checkbox"><span>Revisar que el pixel registre compras</span></label></li><li><label class="bo-checklist__item"><input type="checkbox"><span>Reunir fotos y videos de los productos</span></label></li><li><label class="bo-checklist__item"><input type="checkbox"><span>Preparar el primer anuncio</span></label></li></ul><p class="ws-small" data-checklist-progress aria-live="polite">0 / 3 listos</p>
-
-
-      </section>
-
-
-
-    </div>
-    <div id="pane-plan-changes" role="tabpanel" aria-labelledby="tab-plan-changes" data-tab-panel="changes" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">Cambios entre versiones</p><h3>Qué cambió y por qué</h3><div ><p class="ws-small ws-muted">Versión 1 → Versión 2 · ejemplo</p><ol class="ws-changes"><li><span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><p>La versión 2 reúne los próximos pasos en una sola lista.</p></li><li><span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><p>Elena pidió hacer más clara la diferencia entre las dos campañas.</p></li></ol><div class="ws-diff"><div><small>Antes</small><p>Campaña 1 · Campaña 2</p></div><div><small>Ahora</small><p>Descubrir Luma · Volver a mirar</p></div></div></div></div></div>
-    <div id="pane-plan-sources" role="tabpanel" aria-labelledby="tab-plan-sources" data-tab-panel="sources" tabindex="0" hidden><div class="ws-document-section"><p class="gc-eyebrow">De dónde viene</p><h3>Contexto de este documento</h3><p class="ws-muted">Estas referencias también son ficticias. Sirven para mostrar cómo volver a los antecedentes del trabajo.</p><span class="gc-cite ws-source">demo/diagnosis-v1</span><span class="gc-cite ws-source">demo/objectives-v1</span><span class="gc-cite ws-source">demo/plan · contenido ficticio</span><span class="gc-cite">Versión <span data-plan-version-label>2</span></span><span class="gc-cite ws-source" data-plan-activity>demo-plan-2</span></div></div>
-  </div>
-
-
-</article>
-      </section>
-    </div>
-  </div>
-  <dialog class="ws-dialog ws-library-dialog" id="ws-library-dialog"><div class="ws-dialog-header"><h2>Conversación y documentos</h2><button class="ws-icon-button" data-close-dialog type="button" aria-label="Cerrar navegación">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><nav class="ws-library"><p class="ws-nav-label">Tu trabajo</p>
-<button class="ws-nav-item" type="button" data-action="conversation">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z"/></svg><strong>Conversación</strong></button>
-<div class="ws-nav-divider"></div>
-<p class="ws-nav-label">Documentos <span>4</span></p>
-<button type="button" class="ws-nav-item" data-open-artifact="diagnosis">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Así está tu tienda</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="objectives">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Lo que queremos lograr</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="roas">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Los números de tu plan</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button><button type="button" class="ws-nav-item" data-open-artifact="plan">
-  <span class="ws-file-icon">
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v5h4M10 12h5m-5 4h5"/></svg></span><span><strong>Tu plan para Meta</strong></span>
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-</button></nav><a class="ws-mode-link" href="expert-es.html">Vista de la experta
-<svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="ws-text-button" href="owner-en.html">English</a></dialog>
-
-
-  <div class="ws-toast" role="status" aria-live="polite" hidden></div>
-  <noscript><p class="ws-noscript">Activa JavaScript para abrir documentos al lado y probar la conversación. Los ejemplos y las conversaciones conectadas se identifican en pantalla.</p></noscript>
-  <script type="application/json" id="ws-config">{"csrf": "", "demo": true, "expert": false, "lang": "es", "live": false, "responses": {"adjust": {"artifact": "plan", "question": "Deja una sola lista de pr\u00f3ximos pasos y aclara para qui\u00e9n es cada campa\u00f1a.", "reply": "Apliqu\u00e9 el ajuste de ejemplo a la versi\u00f3n 2. Reun\u00ed los pr\u00f3ximos pasos y aclar\u00e9 el prop\u00f3sito de las dos campa\u00f1as. Puedes ver el detalle en \u201cQu\u00e9 cambi\u00f3\u201d.\n\nEsta simulaci\u00f3n no ejecut\u00f3 un agente ni modific\u00f3 una tienda.", "tab": "changes"}, "changes": {"artifact": "plan", "question": "Mu\u00e9strame qu\u00e9 cambi\u00f3 en esta versi\u00f3n.", "reply": "Abr\u00ed \u201cQu\u00e9 cambi\u00f3\u201d en el documento. Cada ajuste queda ligado a una versi\u00f3n, para que puedas revisar el resultado sin perder la conversaci\u00f3n.", "tab": "changes"}, "custom": {"reply": "Tu mensaje qued\u00f3 en esta conversaci\u00f3n de prueba. Para explorar una respuesta preparada, usa las sugerencias de abajo.\n\nEsta demo muestra la interacci\u00f3n: todav\u00eda no est\u00e1 conectada a un agente."}, "question": {"artifact": "brief", "question": "Preparemos una pregunta para el due\u00f1o.", "reply": "Dej\u00e9 una pregunta de ejemplo para que revises c\u00f3mo se sentir\u00eda este paso: \u201c\u00bfCu\u00e1ntos videos de producto puedes preparar por semana?\u201d.\n\nEn el flujo real, el agente te mostrar\u00e1 la lista y esperar\u00e1 tu aceptaci\u00f3n antes de enviarla."}, "roas": {"artifact": "roas", "question": "Expl\u00edcame el ROAS con un ejemplo.", "reply": "Abr\u00ed los n\u00fameros del plan al lado. El ejemplo compara $10.000 de gasto con $30.000 de ventas atribuidas: ROAS 3. No es una meta ni una medida de utilidad.\n\nEn el proceso real lo revisamos con los costos de tu tienda."}, "steps": {"artifact": "plan", "question": "\u00bfPor d\u00f3nde empiezo con mi plan?", "reply": "Abr\u00ed la lista de pr\u00f3ximos pasos. En esta demo puedes marcar las tareas para ver c\u00f3mo el documento acompa\u00f1a la conversaci\u00f3n.\n\nEn una tienda real, los pasos ser\u00e1n los de su plan aprobado.", "section": "checklist"}}, "review": false, "store": ""}</script>
-</div>
-
-</main>
-
+<body>
+  <header class="masthead wrap">
+    <a href="./" aria-label="GoChato home"><img src="design-system/assets/gochato-logo.svg" alt="GoChato"></a>
+    <nav aria-label="Portfolio">
+      <a href="https://gochato.com/">Product site</a>
+      <a href="https://github.com/maynenichollsnicolas/gochato-digitaltwins">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">GoChato Digital Twins</p>
+        <h1 id="title">An AI-drafted Meta Ads plan an expert can stand behind.</h1>
+        <p class="intro">GoChato guides a small online store from business diagnosis and order economics to a campaign plan a performance-marketing expert can review, revise, and approve.</p>
+        <p class="byline">A product prototype by Nicolás Mayne-Nicholls</p>
+        <a class="button" href="completed-runs.html">Explore the completed runs <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="journey" aria-label="How the plan gets to approval">
+        <li><div><strong>Understand the store</strong><p>The owner confirms the facts, costs, and goals.</p></div></li>
+        <li><div><strong>Set the economics</strong><p>Code calculates what the store can afford to spend per order.</p></div></li>
+        <li><div><strong>Review and approve</strong><p>An expert reviews campaign choices and signs off on a specific version.</p></div></li>
+      </ol>
+    </section>
+    <section class="demos wrap" aria-labelledby="demos">
+      <h2 id="demos">Try the workspace</h2>
+      <p class="support">The demo uses a fictional store and scripted chat. You can explore it without an account.</p>
+      <div class="cards">
+        <article>
+          <h3>Store owner</h3>
+          <p>Open Luma’s diagnosis and plan side by side. See how its costs shape the return it needs from ads, then check off a setup step.</p>
+          <a href="owner-en.html">Open owner workspace <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>Expert reviewer</h3>
+          <p>Try a campaign adjustment, compare plan versions, and approve the current version for delivery.</p>
+          <a href="expert-en.html">Open expert workspace <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+    <section class="evidence wrap" aria-labelledby="evidence">
+      <h2 id="evidence">What the prototype taught me</h2>
+      <p>The accepted plan still took 60 minutes of expert review and six changes in the simulated evaluation. That made the next product question concrete: which decisions could the assistant handle more reliably, and which still needed a specialist?</p>
+      <nav aria-label="Project details">
+        <a href="https://gochato.com/case-study">Read the Go Chato case study ↗</a>
+        <a href="https://github.com/maynenichollsnicolas/gochato-digitaltwins/blob/main/portfolio/architecture.md">Explore the architecture ↗</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="wrap">GoChato Digital Twins · Nicolás Mayne-Nicholls · <a href="owner-es.html" lang="es">Demo en español</a></footer>
 </body>
 </html>

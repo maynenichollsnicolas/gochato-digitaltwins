@@ -1,0 +1,48 @@
+{% extends '_console.html' %}
+{% from '_cx_macros.html' import pill, twin_avatar with context %}
+{% block page_title %}{{ t('Gemelos digitales', 'Digital twins') }} · GoChato{% endblock %}
+{% block page %}
+<header class="cx-header">
+  <div>
+    <p class="cx-eyebrow">{{ t('Gemelos digitales', 'Digital twins') }}</p>
+    <h1>{{ t('Elige con quién trabajar', 'Choose who to work with') }}</h1>
+    <p class="cx-lede">{{ t('Cada gemelo es una IA entrenada con el método de un experto real. Conversas con la IA; el experto revisa y aprueba lo que recibes.', 'Each twin is an AI trained on a real expert’s method. You talk with the AI; the expert reviews and approves what you receive.') }}</p>
+  </div>
+</header>
+{% if error %}<p class="cx-alert" role="alert">{{ error }}</p>{% endif %}
+<div class="cx-market">
+  <article class="cx-expert-card" id="caro">
+    <div class="cx-expert-head">
+      {{ twin_avatar('lg') }}
+      <div><h2>Caro</h2><p>{{ t('Experta en marketing de performance', 'Performance marketing expert') }}</p></div>
+      {{ pill(t('Disponible', 'Available'), 'action') }}
+    </div>
+    <h3>{{ t('Tu plan de campañas en Meta, armado contigo.', 'Your Meta campaign plan, built with you.') }}</h3>
+    <p class="cx-muted">{{ t('Conversan sobre tus ventas, tus costos y cómo trabajas. Lo que confirmas se convierte en documentos que ves al lado del chat, y Caro revisa la versión final antes de que la recibas.', 'You’ll go over your sales, costs and how you work. What you confirm becomes documents next to the chat, and Caro reviews the final version before you get it.') }}</p>
+    <ol class="cx-steps">
+      {% for label in [t('Conocer tu negocio','Understand your business'),t('Definir tus objetivos','Define your objectives'),t('Calcular el ROAS que necesitas','Work out the ROAS you need'),t('Validar la estructura de campañas','Validate the campaign structure'),t('Plan revisado y aprobado por Caro','Plan reviewed and approved by Caro')] %}<li><span>{{ loop.index }}</span>{{ label }}</li>{% endfor %}
+    </ol>
+    {% set started = cases|selectattr('started')|list %}
+    {% if started %}<div class="cx-existing"><p class="cx-label">{{ t('Ya conversas con Caro sobre', 'You already talk with Caro about') }}</p>{% for c in started %}<a href="/app/w/{{ c.slug }}">{{ icon('store') }}<span>{{ c.title }}</span>{{ pill(c.owner_label, c.owner_tone) }}{{ icon('arrow') }}</a>{% endfor %}</div>{% endif %}
+    <form class="cx-start" action="/app/twins/caro/start" method="post" id="nueva-tienda">
+      <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="lang" value="{{ lang }}">
+      <p class="cx-label">{{ t('¿Para qué tienda?', 'For which store?') }}</p>
+      {% for c in unstarted %}<label class="cx-choice"><input type="radio" name="store" value="{{ c.slug }}" {% if c.slug == focus or (loop.first and not focus) %}checked{% endif %}><span><strong>{{ c.title }}</strong><small>{{ c.site }}</small></span></label>{% endfor %}
+      <label class="cx-choice"><input type="radio" name="store" value="__new__" {% if not unstarted %}checked{% endif %} data-new-store><span><strong>{{ t('Una tienda nueva', 'A new store') }}</strong><small>{{ t('Cada tienda tiene su propio plan.', 'Each store gets its own plan.') }}</small></span></label>
+      <div class="cx-new-store">
+        <label class="lg-field"><span>{{ t('Nombre de la tienda', 'Store name') }}</span><input name="company" maxlength="100"></label>
+        <label class="lg-field"><span>{{ t('Sitio web o Instagram', 'Website or Instagram') }}</span><input name="site" maxlength="300" placeholder="@tutienda"></label>
+        <label class="lg-field lg-field--full"><span>{{ t('¿Qué vende? En una línea.', 'What does it sell? One line.') }}</span><input name="offering" maxlength="240"></label>
+        <label class="lg-check"><input type="checkbox" name="simulated" value="yes" checked><span>{{ t('Es una tienda de prueba (demo).', 'This is a test store (demo).') }}</span></label>
+      </div>
+      <button class="cx-btn cx-btn--primary cx-btn--lg" type="submit">{{ icon('chat') }}{{ t('Conversar con la IA de Caro', 'Chat with Caro’s AI') }}</button>
+      <p class="cx-note">{{ t('Ten a mano las ventas del mes pasado y tus costos por pedido. La IA no modifica tu cuenta publicitaria ni promete resultados.', 'Have last month’s sales and your costs per order at hand. The AI does not change your ad account or promise results.') }}</p>
+    </form>
+  </article>
+  <aside class="cx-soon">
+    <span class="cx-add-icon">{{ icon('spark') }}</span>
+    <h3>{{ t('Más expertos, muy pronto', 'More experts, coming soon') }}</h3>
+    <p class="cx-muted">{{ t('Estamos sumando gemelos de expertos en otras áreas. Cuando estén disponibles, aparecerán aquí.', 'We’re adding twins of experts in other fields. They’ll appear here when available.') }}</p>
+  </aside>
+</div>
+{% endblock %}

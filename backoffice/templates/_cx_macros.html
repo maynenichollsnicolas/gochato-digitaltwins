@@ -1,0 +1,9 @@
+{% macro pill(label, tone) -%}<span class="cx-pill cx-pill--{{ tone }}"><span class="cx-pill-dot" aria-hidden="true"></span>{{ label }}</span>{%- endmacro %}
+
+{% macro stagebar(c, t) -%}
+<div class="cx-stages" role="img" aria-label="{{ t('Etapas completadas','Stages completed') }}: {{ c.stages_done }} / 5">
+  {% for s in c.stages %}<span class="cx-stage cx-stage--{{ 'approved' if c.delivered else s }}{% if not c.delivered and c.active_stage == loop.index %} cx-stage--current{% endif %}"></span>{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro twin_avatar(size='') -%}<span class="cx-twin {{ 'cx-twin--' ~ size if size }}" aria-hidden="true">C<span class="cx-twin-ai">IA</span></span>{%- endmacro %}

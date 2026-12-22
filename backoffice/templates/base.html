@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="htmx-config" content='{"selfRequestsOnly":true,"allowEval":false,"includeIndicatorStyles":false}'>
+  <title>{% block page_title %}{{ t('Guía visual', 'Style guide') }} · GoChato{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('design-system', path='assets/gochato-logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('design-system', path='index.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='brand.css') }}{% if asset_v is defined %}?v={{ asset_v('brand.css') }}{% endif %}">
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}{% if asset_v is defined %}?v={{ asset_v('app.css') }}{% endif %}">
+  <link rel="stylesheet" href="{{ url_for('static', path='console.css') }}{% if asset_v is defined %}?v={{ asset_v('console.css') }}{% endif %}">
+  {% block scripts %}<script src="{{ url_for('static', path='vendor/htmx.min.js') }}" defer></script>{% endblock %}
+</head>
+<body class="bo-app">
+  <a class="bo-skip gc-btn gc-btn--primary" href="#main">{{ t('Saltar al contenido', 'Skip to content') }}</a>
+  {% block navigation %}<header class="gc-nav bo-nav">
+    <a href="/styleguide?lang={{ lang }}" aria-label="{{ t('GoChato · inicio de la guía visual', 'GoChato · style guide home') }}">
+      <img class="gc-logo" src="{{ url_for('design-system', path='assets/gochato-logo.svg') }}" alt="GoChato">
+    </a>
+    <nav class="bo-nav__links" aria-label="{{ t('En esta guía', 'In this guide') }}">
+      <a href="#components">{{ t('Componentes', 'Components') }}</a>
+      <a href="#journey">{{ t('Etapas', 'Stages') }}</a>
+      <a href="#expert">{{ t('Experta e IA', 'Expert & AI') }}</a>
+      <a href="#roles">{{ t('Roles', 'Roles') }}</a>
+      {% include '_language_link.html' %}
+    </nav>
+  </header>{% endblock %}
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% block footer %}<footer class="gc-section bo-band">
+    <div class="bo-shell bo-row bo-row--between">
+      <img class="gc-logo" src="{{ url_for('design-system', path='assets/gochato-logo.svg') }}" alt="GoChato">
+      <p class="bo-caption">{{ t('Fase 0 · Guía para aprobar el diseño. Todos los casos son simulados.', 'Phase 0 · Design review guide. All examples are simulated.') }}</p>
+      <a class="bo-link" href="#main">{{ t('Volver arriba', 'Back to top') }}</a>
+    </div>
+  </footer>{% endblock %}
+</body>
+</html>

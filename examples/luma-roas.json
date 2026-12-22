@@ -1,0 +1,13 @@
+{
+  "store": "luma",
+  "currency": "CLP",
+  "ticket": 30000,
+  "target_margin": 0.2,
+  "costs": [
+    {"name": "Product and packaging", "kind": "amount", "value": 11000},
+    {"name": "Fulfillment", "kind": "amount", "value": 2800}
+  ],
+  "gateway": {"pct": 0.04, "fixed": 0},
+  "budget": 450000,
+  "roas_scenarios": [2.5, 3, 3.333333, 4]
+}

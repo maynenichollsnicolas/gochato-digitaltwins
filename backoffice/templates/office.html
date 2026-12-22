@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_office_macros.html' import status, reference %}
+{% set role_name = {'owner': t('Dueño de tienda', 'Store owner'), 'caro': 'Caro', 'nicolas': 'Nicolás'}[role] %}
+{% block page_title %}{{ role_name }} · GoChato{% endblock %}
+{% block navigation %}
+<header class="gc-nav bo-nav bo-office-nav">
+  <a href="/office?role={{ role }}&amp;lang={{ lang }}&amp;store={{ selected_store }}" aria-label="{{ t('GoChato · tu back office', 'GoChato · your back office') }}"><img class="gc-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="GoChato"></a>
+  <span class="cx-lane">Admin</span>
+  <nav class="bo-nav__links" aria-label="{{ t('Opciones', 'Options') }}"><a href="/expert">{{ t('Vista experta', 'Expert view') }}</a><a href="/styleguide?lang={{ lang }}">{{ t('Guía visual', 'Style guide') }}</a><a class="bo-link" href="/office?role={{ role }}&amp;store={{ selected_store }}&amp;page={{ page_key }}&amp;lang={{ 'en' if lang == 'es' else 'es' }}" lang="{{ 'en' if lang == 'es' else 'es' }}">{{ 'English' if lang == 'es' else 'Español' }}</a><form action="/logout" method="post" class="bo-logout"><input type="hidden" name="_csrf" value="{{ csrf|default('') }}"><button class="gc-btn gc-btn--outline gc-btn--sm" type="submit">{{ t('Cerrar sesión', 'Sign out') }}</button></form></nav>
+</header>
+{% endblock %}
+{% block content %}
+<div class="bo-office">
+  <section class="bo-office-heading bo-band--blue">
+    <div class="bo-shell bo-stack">
+      <div class="bo-row bo-row--between"><p class="gc-eyebrow">{{ role_name }} · {{ t('Tu espacio de trabajo', 'Your workspace') }}</p><span class="gc-status">{{ t('Demo local', 'Local demo') if role == 'nicolas' else t('Solo lectura', 'Read only') }}</span></div>
+      <h1 class="gc-h1">{% if role == 'nicolas' %}{{ t('Sala de control', 'Control room') }}{% elif role == 'caro' %}{{ t('Tu cola de revisión', 'Your review queue') }}{% else %}{{ owner.store.title if owner else t('El back office de tu tienda', 'Your store’s back office') }}{% endif %}</h1>
+      <p class="gc-lede">{% if role == 'nicolas' %}{{ t('Tiendas, trabajo en curso y avisos. El estado que muestran los archivos, en un solo lugar.', 'Stores, ongoing work and notifications. The state recorded in the files, in one place.') }}{% elif role == 'caro' %}{{ t('Los planes que están a tu cargo, con su fecha y su próximo paso.', 'Plans assigned to you, with their dates and next step.') }}{% else %}{{ t('Tus definiciones, tu avance y la última versión aprobada de tu plan.', 'Your definitions, progress and the last approved version of your plan.') }}{% endif %}</p>
+      <div class="bo-row bo-row--between">
+        <nav class="bo-nav__links" aria-label="{{ t('Secciones de esta vista', 'Sections in this view') }}">{% if role == 'nicolas' %}<a class="bo-link" href="#board">{{ t('Tiendas', 'Stores') }}</a><a class="bo-link" href="#notifications">{{ t('Recordatorios', 'Reminders') }}</a><a class="bo-link" href="#outbox">{{ t('Correos', 'Email') }}</a><a class="bo-link" href="#runs">{{ t('Ejecuciones', 'Runs') }}</a><a class="bo-link" href="#learning">{{ t('Aprendizaje', 'Learning') }}</a>{% elif role == 'owner' %}<a class="bo-link" href="#pages">{{ t('Tus páginas', 'Your pages') }}</a><a class="bo-link" href="#delivery">{{ t('Tu plan', 'Your plan') }}</a>{% endif %}</nav>
+        <a class="gc-btn gc-btn--outline gc-btn--sm" href="/office?role={{ role }}&amp;lang={{ lang }}&amp;store={{ selected_store }}&amp;page={{ page_key }}">{{ t('Actualizar vista', 'Refresh view') }} ↻</a>
+      </div>
+    </div>
+  </section>
+  <div class="bo-office-content bo-shell bo-stack">
+    {% if warnings %}<aside class="gc-panel bo-pad bo-stack" role="status"><h2 class="gc-h3">{{ t('Hay registros que no se pudieron leer', 'Some records could not be read') }}</h2><p>{{ t('La información afectada no está disponible. Los archivos se mantienen intactos.', 'The affected information is unavailable. The files remain unchanged.') }}</p>{% for path in warnings %}<span class="gc-cite">{{ path }}</span>{% endfor %}</aside>{% endif %}
+    {% include '_runtime.html' %}
+    {% include '_notifications.html' %}
+    {% include '_mail.html' %}
+    {% include '_control.html' %}
+  </div>
+</div>
+{% endblock %}
+{% block footer %}<footer class="bo-office-footer bo-row bo-row--between"><span class="bo-caption">GoChato · {{ t('Demo local sin inicio de sesión', 'Local demo without sign-in') }}</span><span class="bo-caption">{{ t('Los cambios de rol y las consultas no guardan cambios en los registros.', 'Role changes and queries do not write to the records.') }}</span></footer>{% endblock %}

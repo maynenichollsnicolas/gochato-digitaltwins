@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from '_workspace_macros.html' import icon with context %}
+{% from '_cx_macros.html' import pill with context %}
+{% block page_title %}{{ t('Revisión', 'Review') }} · {{ item.title }} · GoChato{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='review.js') }}{% if asset_v is defined %}?v={{ asset_v('review.js') }}{% endif %}" defer></script>{% endblock %}
+{% block navigation %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="rd-app">
+  <aside class="rd-side" aria-label="{{ t('Navegación', 'Navigation') }}">
+    <a class="cx-brand" href="/expert"><img class="gc-logo" src="{{ url_for('design-system',path='assets/gochato-logo.svg') }}" alt="GoChato"><span class="cx-lane">{{ t('Experta', 'Expert') }}</span></a>
+    <nav class="cx-nav"><a class="cx-nav-item" href="/expert">{{ icon('home') }}<span>{{ t('Resumen', 'Overview') }}</span></a><a class="cx-nav-item" href="/expert/reviews" aria-current="page">{{ icon('inbox') }}<span>{{ t('Revisiones', 'Reviews') }}</span>{% if pending %}<span class="cx-count">{{ pending }}</span>{% endif %}</a></nav>
+    <div class="rd-case"><span class="ws-store-avatar">{{ icon('store') }}</span><span><strong>{{ item.title }}</strong><small>{{ item.owner_name }}{% if user.simulated %} · {{ t('tienda de prueba', 'test store') }}{% endif %}</small></span></div>
+    <div class="rd-side-label"><span>{{ t('Definiciones', 'Definitions') }}</span><span id="rd-side-total"></span></div>
+    <div class="rd-side-secs" id="rd-side-secs"></div>
+    <a class="rd-plan-link" href="/expert/reviews/{{ slug }}?view=plan">{{ icon('file') }}<span>{{ t('Ver el plan completo', 'See the full plan') }}</span>{{ icon('arrow') }}</a>
+    <div class="cx-sidebar-foot">{% include '_account.html' %}</div>
+  </aside>
+  <div class="rd-shell">
+    <header class="rd-top">
+      <div><p class="ws-crumbs"><a href="/expert/reviews">{{ t('Revisiones', 'Reviews') }}</a> <span aria-hidden="true">/</span> {{ item.title }}</p><h1>{{ t('Revisión de definiciones', 'Definitions review') }}</h1></div>
+      <div class="ws-top-meta"><span class="ws-version">{{ t('Versión', 'Version') }} <span class="cx-mono" id="rd-version">{{ initial.version }}</span></span><span id="rd-pill">{{ pill(item.label, item.tone) }}</span></div>
+    </header>
+    <div class="rd-work">
+      <section class="rd-chat" aria-label="{{ t('Chat con tu asistente', 'Chat with your assistant') }}">
+        <div class="rd-chat-head"><span class="ws-assistant-avatar">{{ icon('spark') }}</span><div><strong>{{ t('Tu asistente de revisión', 'Your review assistant') }}</strong><small>{{ t('IA · conoce la conversación con la dueña y tu método', 'AI · knows the owner conversation and your method') }}</small></div></div>
+        <div class="rd-thread" id="rd-thread" role="log" aria-live="polite"></div>
+        <div class="rd-composer-area">
+          <div class="rd-chips" id="rd-chips"></div>
+          <div class="rd-context" id="rd-context"><span id="rd-context-label"></span><button type="button" id="rd-context-clear" aria-label="{{ t('Quitar', 'Remove') }}">{{ icon('close') }}</button></div>
+          <form class="rd-composer" id="rd-composer"><label class="ws-sr-only" for="rd-input">{{ t('Mensaje', 'Message') }}</label><textarea id="rd-input" rows="2" maxlength="2000" placeholder="{{ t('Pregúntale a tu asistente sobre el caso…', 'Ask your assistant about the case…') }}"></textarea><div class="rd-composer-bottom"><span id="rd-composer-hint">{{ t('Para preguntas; los cambios se escriben en cada definición', 'For questions; changes go on each definition') }}</span><button class="rd-send" id="rd-send" type="submit" disabled aria-label="{{ t('Enviar', 'Send') }}">{{ icon('up') }}</button></div></form>
+        </div>
+      </section>
+      <section class="rd-panel" aria-label="{{ t('Definiciones para revisar', 'Definitions to review') }}">
+        <div class="rd-panel-scroll" id="rd-panel">
+          <div class="rd-tabs" id="rd-tabs" role="tablist" hidden><button type="button" role="tab" data-tab="context" aria-selected="false">{{ t('Contexto del negocio', 'Business context') }}</button><button type="button" role="tab" data-tab="defs" aria-selected="true">{{ t('Definiciones', 'Definitions') }} <span id="rd-tab-count"></span></button></div>
+          <div class="rd-banner" id="rd-banner" hidden></div>
+          <div class="rd-onepager" id="rd-onepager" hidden></div>
+          <div class="rd-ctx" id="rd-ctx" hidden></div>
+          <div class="rd-progress" id="rd-progress" hidden><div class="rd-bar"><i class="ok" id="rd-bar-ok"></i><i class="no" id="rd-bar-no"></i></div><div class="rd-progress-label" id="rd-progress-label"></div></div>
+          <div id="rd-questions"></div>
+          <div id="rd-sections"></div>
+        </div>
+        <div class="rd-panel-foot"><div class="rd-tally" id="rd-tally"></div><button class="cx-btn cx-btn--primary cx-btn--lg" id="rd-submit" type="button" disabled>{{ t('Enviar revisión', 'Submit review') }}</button></div>
+      </section>
+    </div>
+  </div>
+  <dialog class="rd-dialog" id="rd-dialog"><div class="rd-dlg"><h2 id="rd-dlg-title">{{ t('Enviar tu revisión', 'Submit your review') }}</h2><p id="rd-dlg-sub"></p><div class="rd-sum" id="rd-sum"></div><div class="rd-dlg-actions"><button class="cx-btn cx-btn--ghost" type="button" data-close>{{ t('Seguir revisando', 'Keep reviewing') }}</button><button class="cx-btn cx-btn--primary" type="button" id="rd-confirm"></button></div></div></dialog>
+  <div class="rd-toast" id="rd-toast" role="status" hidden></div>
+  <script type="application/json" id="rd-config">{{ {'slug': slug, 'csrf': csrf, 'lang': lang, 'store': item.title, 'owner': item.owner_name, 'initial': initial}|tojson }}</script>
+</div>
+  <script src="/static/presence.js" defer></script>
+{% endblock %}

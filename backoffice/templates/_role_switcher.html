@@ -1,0 +1,15 @@
+<div id="role-demo" class="bo-stack" aria-live="polite">
+  <form action="/styleguide#roles" method="get" hx-get="/styleguide/role" hx-target="#role-demo" hx-swap="outerHTML" hx-sync="this:replace">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <div class="gc-segmented bo-role-switcher" role="group" aria-label="{{ t('Vista de ejemplo según tu rol', 'Example view by role') }}">
+      {% for value, label in [('owner', t('Dueño de tienda', 'Store owner')), ('caro', 'Caro'), ('nicolas', 'Nicolás')] %}
+      <button class="gc-segmented__item" type="submit" name="role" value="{{ value }}" aria-pressed="{{ 'true' if role == value else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+  </form>
+  <div class="gc-panel bo-pad bo-stack bo-stack--tight">
+    <strong>{{ t('Vista de muestra', 'Sample view') }} · {{ t('Dueño de tienda', 'Store owner') if role == 'owner' else ('Caro' if role == 'caro' else 'Nicolás') }}</strong>
+    <p>{% if role == 'owner' %}{{ t('Aquí verás tu conversación, tus páginas confirmadas y tu plan aprobado.', 'Your conversation, confirmed pages and approved plan will appear here.') }}{% elif role == 'caro' %}{{ t('Aquí verás tu cola de revisión, tus comentarios y la versión que vas a aprobar.', 'Your review queue, comments and the version you will approve will appear here.') }}{% else %}{{ t('Aquí verás el estado de cada tienda, las ejecuciones y los correos pendientes.', 'Store status, agent runs and queued emails will appear here.') }}{% endif %}</p>
+    <p class="bo-caption">{{ t('Solo cambia este ejemplo. Las pantallas de cada rol se construyen en las siguientes fases.', 'Only this example changes. Role screens will be built in later phases.') }}</p>
+  </div>
+</div>

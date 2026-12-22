@@ -1,0 +1,39 @@
+{% extends '_console.html' %}
+{% from '_cx_macros.html' import pill, stagebar, twin_avatar with context %}
+{% block page_title %}{{ t('Inicio', 'Home') }} · GoChato{% endblock %}
+{% block page %}
+<header class="cx-header">
+  <div>
+    <p class="cx-eyebrow">{{ t('Inicio', 'Home') }}</p>
+    <h1>{{ t('Hola', 'Hi') }}, {{ (account.name or '').split(' ')[0] }}</h1>
+    <p class="cx-lede">{{ t('Tus gemelos digitales. Retoma una conversación donde la dejaste o suma un experto nuevo.', 'Your digital twins. Pick up a conversation where you left it or add a new expert.') }}</p>
+  </div>
+  <a class="cx-btn cx-btn--primary" href="/app/twins">{{ icon('plus') }}{{ t('Agregar gemelo', 'Add a twin') }}</a>
+</header>
+
+<section aria-labelledby="mine">
+  <div class="cx-section-head"><h2 id="mine">{{ t('Tus conversaciones', 'Your conversations') }}</h2><span class="cx-muted">{{ cases|length }}</span></div>
+  <div class="cx-twin-grid">
+    {% for c in cases %}
+    <a class="cx-twin-card" href="{{ '/app/w/' ~ c.slug if c.started else '/app/twins?store=' ~ c.slug }}">
+      <div class="cx-twin-card-top">
+        {{ twin_avatar() }}
+        <div class="cx-twin-name"><strong>{{ t('IA de Caro', 'Caro’s AI') }}</strong><small>{{ t('Campañas en Meta', 'Meta campaigns') }}</small></div>
+      </div>
+      <div class="cx-twin-store">{{ icon('store') }}<span>{{ c.title }}</span></div>
+      <div>{{ pill(c.owner_label, c.owner_tone) }}</div>
+      <div class="cx-twin-progress">
+        {{ stagebar(c, t) }}
+        <p>{% if c.delivered %}{{ t('Plan aprobado por Caro', 'Plan approved by Caro') }}{% elif c.started %}{{ t('Etapa', 'Stage') }} {{ c.active_stage or 5 }} {{ t('de 5', 'of 5') }} · {{ c.stage_name }}{% else %}{{ t('Aún no empiezas la conversación', 'You haven’t started the conversation yet') }}{% endif %}</p>
+      </div>
+      <div class="cx-twin-card-foot"><span class="cx-muted">{% if c.last_pretty %}{{ t('Última actividad', 'Last activity') }} · {{ c.last_pretty }}{% endif %}</span><span class="cx-link">{{ t('Ver tu plan', 'See your plan') if c.delivered else (t('Continuar', 'Continue') if c.started else t('Empezar', 'Start')) }} {{ icon('arrow') }}</span></div>
+    </a>
+    {% endfor %}
+    <a class="cx-twin-card cx-twin-card--add" href="/app/twins">
+      <span class="cx-add-icon">{{ icon('plus') }}</span>
+      <strong>{{ t('Agregar un gemelo', 'Add a twin') }}</strong>
+      <small>{{ t('Trabaja con otro experto o abre una conversación para otra tienda.', 'Work with another expert or start a conversation for another store.') }}</small>
+    </a>
+  </div>
+</section>
+{% endblock %}

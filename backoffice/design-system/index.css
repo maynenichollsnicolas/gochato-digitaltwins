@@ -1,0 +1,8 @@
+/* GoChato Design System — single entry point.
+   One import gets you fonts, tokens, base styles and components.
+
+     @import "@gochato/design-system/index.css";
+*/
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./components.css";

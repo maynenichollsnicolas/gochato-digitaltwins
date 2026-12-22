@@ -1,0 +1,24 @@
+{% extends '_console.html' %}
+{% from '_cx_macros.html' import pill, stagebar with context %}
+{% block page_title %}{{ item.title }} · GoChato{% endblock %}
+{% block page %}
+<nav class="cx-crumbs" aria-label="{{ t('Ruta', 'Breadcrumb') }}"><a href="/expert/reviews">{{ t('Revisiones', 'Reviews') }}</a><span aria-hidden="true">/</span><span>{{ item.title }}</span></nav>
+<header class="cx-header">
+  <div>
+    <p class="cx-eyebrow">{{ item.owner_name }}{% if item.site %} · {{ item.site }}{% endif %}</p>
+    <h1>{{ item.title }}</h1>
+    <p class="cx-lede">{{ item.offering }}</p>
+  </div>
+  {{ pill(item.label, item.tone) }}
+</header>
+<section class="cx-card cx-waiting">
+  <div class="cx-card-head"><h2>{{ t('Aún no hay un plan para revisar', 'There’s no plan to review yet') }}</h2></div>
+  <p class="cx-card-sub">{{ t('La dueña está conversando con tu gemelo. Cuando el plan esté armado y pase los controles, llegará a tu cola y te avisaremos por correo.', 'The owner is talking with your twin. Once the plan is assembled and passes the checks, it lands in your queue and we email you.') }}</p>
+  <ol class="cx-journey">
+    {% for name in [t('Diagnóstico','Diagnosis'),t('Objetivos','Objectives'),'ROAS',t('Estructura','Structure'),t('Plan y tu revisión','Plan and your review')] %}
+    {% set s = item.stages[loop.index0] %}
+    <li class="cx-journey-step cx-journey-step--{{ s }}{% if item.active_stage == loop.index %} cx-journey-step--current{% endif %}"><span class="cx-journey-num">{{ loop.index }}</span><span><strong>{{ name }}</strong><small>{{ t('Aprobado','Approved') if s == 'approved' else (t('Confirmado por la dueña','Confirmed by the owner') if s == 'confirmed' else (t('En curso','In progress') if item.active_stage == loop.index else t('Pendiente','Pending'))) }}</small></span></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
